@@ -21,11 +21,17 @@ Writes under ``exports/``:
 * ``metrics.json``             - geometry metrics for assemblies and parts
 
 The reusable CAD workflow reruns this module and fails when the committed
-files differ, so all outputs are deterministic.
+files differ, so all outputs are deterministic - including across Windows
+(local development) and Linux (CI). ``fortney_cad.export_step`` already fixes
+the timestamp, drops pcurves and rounds to 11 significant digits; this module
+then unwraps STEP records and rounds reals to 9 significant digits (snapping
+values below 1e-9 to zero) and canonicalises ``-0.0`` in JSON, because OCCT
+otherwise leaves ~1e-16 direction jitter and platform-dependent line wrapping.
 """
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from build123d import Compound
@@ -41,9 +47,66 @@ PARTS = EXPORTS / "parts"
 FIT = EXPORTS / "fit"
 
 
+_STEP_REAL_RE = re.compile(r"[-+]?(?:(?:\d+\.\d*|\.\d+)(?:[eE][-+]?\d+)?|\d+[eE][-+]?\d+)")
+_QUOTE = "'"
+
+
+def _canonical_real(match: re.Match[str]) -> str:
+    value = float(match.group(0))
+    if abs(value) < 1e-9:
+        return "0."
+    text = f"{value:.9g}"
+    if "e" in text or "E" in text:
+        mantissa, exponent = text.lower().split("e")
+        if "." not in mantissa:
+            mantissa += "."
+        exp = int(exponent)
+        return f"{mantissa}E{'+' if exp >= 0 else '-'}{abs(exp):02d}"
+    return text if "." in text else text + "."
+
+
+def _canonicalise_step(path: Path) -> None:
+    """Unwrap OCCT records and round reals so Windows and Linux bytes match."""
+    lines = path.read_text(encoding="utf-8").replace("\r\n", "\n").splitlines()
+    records: list[str] = []
+    buffer = ""
+    for line in lines:
+        piece = line.strip()
+        buffer += piece
+        if piece.endswith(";"):
+            records.append(buffer)
+            buffer = ""
+    if buffer:
+        records.append(buffer)
+    out: list[str] = []
+    for record in records:
+        parts = record.split(_QUOTE)
+        for i in range(0, len(parts), 2):
+            parts[i] = _STEP_REAL_RE.sub(_canonical_real, parts[i])
+        out.append(_QUOTE.join(parts))
+    path.write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+
+
+def _export_step(shape, path: Path) -> None:
+    export_step(shape, path)
+    _canonicalise_step(path)
+
+
+def _clean_json(value):
+    """Replace negative zero with positive zero so JSON bytes are identical."""
+    if isinstance(value, dict):
+        return {key: _clean_json(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_clean_json(item) for item in value]
+    if isinstance(value, float) and value == 0.0:
+        return 0.0
+    return value
+
+
 def _write_json(path: Path, payload) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    text = json.dumps(_clean_json(payload), indent=2, sort_keys=True) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def _compound(instances, label: str) -> Compound:
@@ -60,7 +123,7 @@ def main() -> int:
         stale.unlink()
     part_metrics: dict[str, dict] = {}
     for key, part in sorted(build_unique_parts(GS5, GBELT, include_belts=True).items()):
-        export_step(part, PARTS / f"{key}.step")
+        _export_step(part, PARTS / f"{key}.step")
         part_metrics[key] = shape_metrics(part)
         print(f"wrote exports/parts/{key}.step ({part_metrics[key]['volume_mm3']:.1f} mm^3)")
 
@@ -70,7 +133,7 @@ def main() -> int:
 
     gs5_instances = build_instances(assembly="gs5")
     gs5_assembly = _compound(gs5_instances, "simxperience-gs5-gseat")
-    export_step(gs5_assembly, EXPORTS / "gs5.step")
+    _export_step(gs5_assembly, EXPORTS / "gs5.step")
     assembly_metrics["gs5"] = shape_metrics(gs5_assembly)
     assembly_counts["gs5"] = {"instances": len(gs5_instances)}
     print(f"wrote exports/gs5.step ({len(gs5_assembly.solids())} solids)")
@@ -78,7 +141,7 @@ def main() -> int:
 
     gbelt_instances = build_instances(assembly="gbelt", include_belts=False)
     gbelt_assembly = _compound(gbelt_instances, "simxperience-gbelt")
-    export_step(gbelt_assembly, EXPORTS / "gbelt.step")
+    _export_step(gbelt_assembly, EXPORTS / "gbelt.step")
     assembly_metrics["gbelt"] = shape_metrics(gbelt_assembly)
     assembly_counts["gbelt"] = {"instances": len(gbelt_instances)}
     print(f"wrote exports/gbelt.step ({len(gbelt_assembly.solids())} solids)")
@@ -86,14 +149,14 @@ def main() -> int:
 
     gbelt_belted_instances = build_instances(assembly="gbelt", include_belts=True)
     gbelt_belted_assembly = _compound(gbelt_belted_instances, "simxperience-gbelt-with-belts")
-    export_step(gbelt_belted_assembly, EXPORTS / "gbelt-with-belts.step")
+    _export_step(gbelt_belted_assembly, EXPORTS / "gbelt-with-belts.step")
     assembly_metrics["gbelt-with-belts"] = shape_metrics(gbelt_belted_assembly)
     assembly_counts["gbelt-with-belts"] = {"instances": len(gbelt_belted_instances)}
     print(f"wrote exports/gbelt-with-belts.step ({len(gbelt_belted_assembly.solids())} solids)")
 
     stack_instances = build_instances(assembly="combined", include_belts=False)
     stack_assembly = _compound(stack_instances, "simxperience-gs5-gbelt-stack")
-    export_step(stack_assembly, EXPORTS / "gs5-gbelt-stack.step")
+    _export_step(stack_assembly, EXPORTS / "gs5-gbelt-stack.step")
     assembly_metrics["gs5-gbelt-stack"] = shape_metrics(stack_assembly)
     assembly_counts["gs5-gbelt-stack"] = {"instances": len(stack_instances)}
     print(f"wrote exports/gs5-gbelt-stack.step ({len(stack_assembly.solids())} solids)")

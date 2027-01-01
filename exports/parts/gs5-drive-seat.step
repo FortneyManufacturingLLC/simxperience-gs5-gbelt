@@ -1,16 +1,12 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('Open CASCADE Model'),'2;1');
-FILE_NAME('Open CASCADE Shape Model','1970-01-01T00:00:00',('Author'),(
-    'Open CASCADE'),'Open CASCADE STEP processor 8.0','build123d',
-  'Unknown');
+FILE_NAME('Open CASCADE Shape Model','1970-01-01T00:00:00',('Author'),('Open CASCADE'),'Open CASCADE STEP processor 8.0','build123d','Unknown');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
 DATA;
-#1 = APPLICATION_PROTOCOL_DEFINITION('international standard',
-  'automotive_design',2000,#2);
-#2 = APPLICATION_CONTEXT(
-  'core data for automotive mechanical design processes');
+#1 = APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2000,#2);
+#2 = APPLICATION_CONTEXT('core data for automotive mechanical design processes');
 #3 = SHAPE_DEFINITION_REPRESENTATION(#4,#10);
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
@@ -313,15 +309,11 @@ DATA;
 #302 = CARTESIAN_POINT('',(96.,225.,96.));
 #303 = DIRECTION('',(0.,0.,1.));
 #304 = DIRECTION('',(1.,0.,0.));
-#305 = ( GEOMETRIC_REPRESENTATION_CONTEXT(3) 
-GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#309)) GLOBAL_UNIT_ASSIGNED_CONTEXT
-((#306,#307,#308)) REPRESENTATION_CONTEXT('Context #1',
-  '3D Context with UNIT and UNCERTAINTY') );
+#305 = ( GEOMETRIC_REPRESENTATION_CONTEXT(3)GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#309)) GLOBAL_UNIT_ASSIGNED_CONTEXT((#306,#307,#308)) REPRESENTATION_CONTEXT('Context #1','3D Context with UNIT and UNCERTAINTY') );
 #306 = ( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.) );
 #307 = ( NAMED_UNIT(*) PLANE_ANGLE_UNIT() SI_UNIT($,.RADIAN.) );
 #308 = ( NAMED_UNIT(*) SI_UNIT($,.STERADIAN.) SOLID_ANGLE_UNIT() );
-#309 = UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.E-07),#306,
-  'distance_accuracy_value','confusion accuracy');
+#309 = UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.E-07),#306,'distance_accuracy_value','confusion accuracy');
 #310 = PRODUCT_RELATED_PRODUCT_CATEGORY('part',$,(#7));
 ENDSEC;
 END-ISO-10303-21;
