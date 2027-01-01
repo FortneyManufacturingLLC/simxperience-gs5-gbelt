@@ -1,0 +1,41 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+SimXperience GS-5 G-Seat + G-Belt - Open Reference CAD
+Copyright (c) 2026 Fortney Manufacturing LLC
+
+This repository is an unofficial community reference model of the SimXperience
+GS-5 G-Seat and G-Belt dual-axis active seat-belt tensioner. It is not
+affiliated with, sponsored by or endorsed by SimXperience.
+
+Original work in this repository (build123d reconstruction, envelope and
+datum logic, geometry-spec checks, STEP exports, viewer assets and
+documentation) is Copyright (c) 2026 Fortney Manufacturing LLC and is licensed
+as described in README.md and the files in LICENSES/. The underlying
+SimXperience product designs and their trademarks are not owned by Fortney
+Manufacturing LLC. No alternative commercial license is currently offered
+(see COMMERCIAL_LICENSING.md).
+
+First-party material (owned or controlled by Fortney Manufacturing LLC):
+  - CAD reconstruction, datums and outputs - exports/ (STEP, metrics, BOM, fit
+    report, viewer HTML), the viewer GLB asset (models/) and the geometry
+    source (src/simxperience_gs5_gbelt/params.py, callouts.py, geom.py,
+    font.py, body.py, fit.py, model.py) and the research notes
+    (docs/PRODUCT_RESEARCH.md):
+        CERN-OHL-S-2.0  (LICENSE, LICENSES/CERN-OHL-S-2.0.txt)
+  - Viewer manifest and viewer tooling (viewer.json, tools/):
+        GPL-3.0-only    (LICENSES/GPL-3.0-only.txt)
+  - Python software - src/simxperience_gs5_gbelt/export.py and other
+    scripts, tests/ and workflows:
+        GPL-3.0-only    (LICENSES/GPL-3.0-only.txt)
+  - Documentation - README.md, this file and the other policy documents:
+        CC-BY-SA-4.0    (LICENSES/CC-BY-SA-4.0.txt)
+  - Names, logos and brand assets:
+        All rights reserved (TRADEMARKS.md)
+
+Trademarks: SimXperience, GS-5, G-Belt, AccuMotion and related names/marks
+are names/marks of SimXperience or their respective owner. They are used only
+to identify the hardware this project documents. No trademark rights are
+granted by this repository.
+
+Third-party tools and dependencies (fortney-cad, build123d, OCP/OpenCascade,
+numpy, pygltflib, pytest and others) are consumed as tools and are not bundled
+or relicensed here. See THIRD_PARTY_NOTICES.md.

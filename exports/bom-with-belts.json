@@ -1,0 +1,224 @@
+[
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt belt-exit bay roller",
+    "part_key": "gbelt-bay-roller",
+    "qty": 4
+  },
+  {
+    "group": "gbelt_belts",
+    "name": "G-Belt 72 mm red harness belt tail (fits 75 mm / 3 in maximum belt width)",
+    "part_key": "gbelt-belt",
+    "qty": 2
+  },
+  {
+    "group": "gbelt_belts",
+    "name": "G-Belt belt label / stitch patch",
+    "part_key": "gbelt-belt-pad",
+    "qty": 2
+  },
+  {
+    "group": "gbelt_belts",
+    "name": "G-Belt belt folded end tab",
+    "part_key": "gbelt-belt-tip",
+    "qty": 2
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt braided cable tail",
+    "part_key": "gbelt-cable",
+    "qty": 2
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt underside O24 x O16 cable-exit grommet (51.2 mm outer pair span)",
+    "part_key": "gbelt-cable-grommet",
+    "qty": 2
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt left end cap (2 mm recessed side-hole plane) with two M6 side bracket holes",
+    "part_key": "gbelt-endcap-left",
+    "qty": 1
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt right end cap (2 mm recessed side-hole plane) with two M6 side bracket holes",
+    "part_key": "gbelt-endcap-right",
+    "qty": 1
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt rubber foot",
+    "part_key": "gbelt-foot",
+    "qty": 4
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt wedge housing core (425 mm hole-plane width, 145 mm shell height, 100.8 mm shell depth)",
+    "part_key": "gbelt-hood",
+    "qty": 1
+  },
+  {
+    "group": "gbelt_logo",
+    "name": "G-Belt raised G-BELT wordmark",
+    "part_key": "gbelt-logo-gbelt",
+    "qty": 1
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt raised logo plate on the rear-facing wedge face",
+    "part_key": "gbelt-logo-plate",
+    "qty": 1
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt logo plate button-head screw",
+    "part_key": "gbelt-logo-screw",
+    "qty": 4
+  },
+  {
+    "group": "gbelt_logo",
+    "name": "G-Belt raised SIMXPERIENCE wordmark",
+    "part_key": "gbelt-logo-simxperience",
+    "qty": 1
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt optional belt-tail exit trim under the logo face",
+    "part_key": "gbelt-port-trim",
+    "qty": 2
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt tall-face flush screw and washer",
+    "part_key": "gbelt-tall-fastener",
+    "qty": 8
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt top cover screw cap",
+    "part_key": "gbelt-top-screw",
+    "qty": 3
+  },
+  {
+    "group": "gs5_back_panels",
+    "name": "GS-5 back pressure panel (5 mm aluminium plate, 150 x 450 mm)",
+    "part_key": "gs5-back-panel",
+    "qty": 2
+  },
+  {
+    "group": "gs5_back_panels",
+    "name": "GS-5 back pressure panel button-head fastener",
+    "part_key": "gs5-back-panel-screw",
+    "qty": 20
+  },
+  {
+    "group": "gs5_mount",
+    "name": "GS-5 front base crossmember, Z = 71.5..151.8 mm, with three centreline holes",
+    "part_key": "gs5-base-beam",
+    "qty": 1
+  },
+  {
+    "group": "gs5_drive",
+    "name": "GS-5 rear drive-module cable loom",
+    "part_key": "gs5-cable",
+    "qty": 4
+  },
+  {
+    "group": "gs5_drive",
+    "name": "GS-5 rear cable inline connector block",
+    "part_key": "gs5-connector",
+    "qty": 4
+  },
+  {
+    "group": "gs5_drive",
+    "name": "GS-5 lower rear drive module housing",
+    "part_key": "gs5-drive-lower",
+    "qty": 2
+  },
+  {
+    "group": "gs5_drive",
+    "name": "GS-5 under-seat drive module housing",
+    "part_key": "gs5-drive-seat",
+    "qty": 2
+  },
+  {
+    "group": "gs5_drive",
+    "name": "GS-5 upper rear drive module housing with fan recess",
+    "part_key": "gs5-drive-upper",
+    "qty": 2
+  },
+  {
+    "group": "gs5_drive",
+    "name": "GS-5 upper drive module cooling fan shroud, hub and 7-blade rotor",
+    "part_key": "gs5-fan",
+    "qty": 2
+  },
+  {
+    "group": "gs5_mount",
+    "name": "GS-5 supplied floor bracket / skid with five longitudinal adjustment slots",
+    "part_key": "gs5-floor-skid",
+    "qty": 1
+  },
+  {
+    "group": "gs5_mount",
+    "name": "GS-5 rear triangular skid gusset",
+    "part_key": "gs5-gusset",
+    "qty": 2
+  },
+  {
+    "group": "gs5_drive",
+    "name": "GS-5 raised module badge lettering",
+    "part_key": "gs5-module-badge",
+    "qty": 4
+  },
+  {
+    "group": "gs5_mount",
+    "name": "GS-5 rear headrest mounting pad with three O8 (5/16 in) centreline G-Belt / headrest holes",
+    "part_key": "gs5-mount-pad",
+    "qty": 1
+  },
+  {
+    "group": "gs5_back_panels",
+    "name": "GS-5 back pressure panel raised circular boss and hub",
+    "part_key": "gs5-panel-boss",
+    "qty": 2
+  },
+  {
+    "group": "gs5_mount",
+    "name": "GS-5 front floor pedestal pod, 71.5 mm tall, with lightening window",
+    "part_key": "gs5-pedestal",
+    "qty": 2
+  },
+  {
+    "group": "gs5_mount",
+    "name": "GS-5 left rear mounting bracket plate (2X O9 main holes + 2X O8 secondary holes, 48.3 mm inset)",
+    "part_key": "gs5-rear-bracket-left",
+    "qty": 1
+  },
+  {
+    "group": "gs5_mount",
+    "name": "GS-5 right rear mounting bracket plate (2X O9 main holes + 2X O8 secondary holes, 48.3 mm inset)",
+    "part_key": "gs5-rear-bracket-right",
+    "qty": 1
+  },
+  {
+    "group": "gs5_seat_panels",
+    "name": "GS-5 seat-bottom pressure panel (5 mm aluminium plate, 150 x 320 mm)",
+    "part_key": "gs5-seat-panel",
+    "qty": 2
+  },
+  {
+    "group": "gs5_seat_panels",
+    "name": "GS-5 seat pressure panel button-head fastener",
+    "part_key": "gs5-seat-panel-screw",
+    "qty": 8
+  },
+  {
+    "group": "gs5_shell",
+    "name": "GS-5 monocoque shell with headrest, shoulder wings, harness slots and centre spine",
+    "part_key": "gs5-shell",
+    "qty": 1
+  }
+]

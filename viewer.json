@@ -1,0 +1,388 @@
+{
+  "schema": "fortney.hardware-viewer/v1",
+  "page": {
+    "title": "SimXperience GS-5 G-Seat + G-Belt - Interactive Reference | FortneyMFG",
+    "eyebrow": [
+      "Open reference",
+      "build123d",
+      "CERN-OHL-S-2.0"
+    ],
+    "kicker": "SIMXPERIENCE / GS-5 G-SEAT + G-BELT",
+    "heading_html": "SimXperience <span>GS-5 + G-Belt</span>",
+    "lead_html": "Open reference models of the <strong>SimXperience GS-5 G-Seat</strong> and <strong>G-Belt</strong> dual-axis active seat-belt tensioner in Python/build123d, shown together as they bolt up. The GS-5 is <strong>654.5 &times; 667 &times; 1002 mm</strong> (25.77 &times; 26.26 &times; 39.45 in) with a <strong>345 &times; 270 mm</strong> 4X O9 mounting-hole pattern, four pressure panels and six drive modules. The G-Belt is <strong>429 &times; 104.4 &times; 151.1 mm</strong> (16.89 &times; 4.11 &times; 5.95 in) with a 425 mm recessed hole-plane width, 4X M6 side bracket holes and 2X M6 headrest holes on a 100.6 mm pitch. All 35 dimension callouts across the two sheets and the drill template are registered and checked in <code>simxperience_gs5_gbelt.callouts</code>. G-Belt mounts on the GS-5's middle and lowest centreline holes behind the headrest &mdash; a planning reference, <strong>not for fabrication</strong>.",
+    "specs": [
+      {
+        "label": "GS-5 envelope",
+        "value": "654.5 &times; 667 &times; 1002 mm"
+      },
+      {
+        "label": "GS-5 bracket",
+        "value": "4X O9 THRU on 345 &times; 270 mm"
+      },
+      {
+        "label": "G-Belt envelope",
+        "value": "429 &times; 104.4 &times; 151.1 mm"
+      },
+      {
+        "label": "Stack overall",
+        "value": "654.5 &times; 712.4 &times; 1002 mm"
+      }
+    ],
+    "hints": [
+      "Drag to orbit",
+      "Scroll to zoom",
+      "Toggle GS-5 / G-Belt layers",
+      "Try Explode"
+    ],
+    "mark_html": "FortneyMFG <span class=\"sep\">/</span> SimXperience GS-5 + G-Belt",
+    "note_html": "<strong>Unofficial community reference</strong> &mdash; not affiliated with, sponsored by or endorsed by SimXperience. The GS-5 654.5 &times; 667 &times; 1002 mm envelope, 480.2 / 420.8 mm shell widths, 345 &times; 270 mm 4X O9 hole pattern, 355.6 &times; 252.4 mm secondary pattern, 82.9 / 458.4 mm bracket datums, 71.5 / 151.8 mm base heights, and the G-Belt 429 &times; 104.4 &times; 151.1 mm envelope, 425 mm recessed hole-plane width / 2 mm recess, 39.2 mm side-hole offset, 111.8 mm side-hole pitch, 16.6 mm lower side-hole height, 18.4 mm lower headrest-hole height, 100.6 mm headrest pitch (3.96 in), 54.9 mm belt-exit height, and 51.2 / 42.6 mm cable-exit datums are SimXperience's published numbers. The 50.8 / 100.6 / 36.5 mm centreline-hole datums come from SimXperience's G-Belt / GS-5 drill template. Shell contours, wing sweep, panel sizes, drive modules, skid, logo plate, wordmark lettering, belt tails and cable tails are this repository's reconstruction &mdash; verify before cutting metal. Datums live in <code>simxperience_gs5_gbelt.fit</code>; see <code>docs/PRODUCT_RESEARCH.md</code>.",
+    "count_noun": "bodies visible",
+    "stage_badge": "GS-5 G-Seat + G-Belt / build123d / open reference"
+  },
+  "controls": [
+    {
+      "id": "show_gs5_shell",
+      "type": "checkbox",
+      "label": "Shell - pan, reclined back, headrest, shoulder wings, harness slots, centre spine",
+      "section": "GS-5 G-Seat",
+      "default": true
+    },
+    {
+      "id": "show_gs5_mount",
+      "type": "checkbox",
+      "label": "Mount - reclined rear brackets (4X O9), headrest pad, floor skid, pedestals, gussets",
+      "section": "GS-5 G-Seat",
+      "default": true
+    },
+    {
+      "id": "show_gs5_back_panels",
+      "type": "checkbox",
+      "label": "Back pressure panels - 2 aluminium plates, raised bosses and fasteners",
+      "section": "GS-5 G-Seat",
+      "default": true
+    },
+    {
+      "id": "show_gs5_seat_panels",
+      "type": "checkbox",
+      "label": "Seat pressure panels - 2 fluted aluminium plates and fasteners",
+      "section": "GS-5 G-Seat",
+      "default": true
+    },
+    {
+      "id": "show_gs5_drive",
+      "type": "checkbox",
+      "label": "Drive - 4 rear modules + 2 under-seat modules, fans, GS-5 badges, looms, connectors",
+      "section": "GS-5 G-Seat",
+      "default": true
+    },
+    {
+      "id": "show_gbelt_housing",
+      "type": "checkbox",
+      "label": "Housing - 425 mm wedge hood, end caps, logo plate, rollers, screws, feet, cables",
+      "section": "G-Belt",
+      "default": true
+    },
+    {
+      "id": "show_gbelt_logo",
+      "type": "checkbox",
+      "label": "Wordmarks - raised G-BELT and SIMXPERIENCE lettering",
+      "section": "G-Belt",
+      "default": true
+    },
+    {
+      "id": "show_gbelt_belts",
+      "type": "checkbox",
+      "label": "Belt tails - two 72 mm red harness tails with label patches and folded ends (optional, not included with G-Belt)",
+      "section": "G-Belt harness (not included)",
+      "default": false
+    }
+  ],
+  "layers": [
+    {
+      "id": "gs5_shell_layer",
+      "glb": "models/gs5-gbelt.glb",
+      "node": "gs5_shell",
+      "when": {
+        "show_gs5_shell": true
+      },
+      "explode": 0.0
+    },
+    {
+      "id": "gs5_mount_layer",
+      "glb": "models/gs5-gbelt.glb",
+      "node": "gs5_mount",
+      "when": {
+        "show_gs5_mount": true
+      },
+      "explode": 0.1
+    },
+    {
+      "id": "gs5_back_panels_layer",
+      "glb": "models/gs5-gbelt.glb",
+      "node": "gs5_back_panels",
+      "when": {
+        "show_gs5_back_panels": true
+      },
+      "explode": 0.28
+    },
+    {
+      "id": "gs5_seat_panels_layer",
+      "glb": "models/gs5-gbelt.glb",
+      "node": "gs5_seat_panels",
+      "when": {
+        "show_gs5_seat_panels": true
+      },
+      "explode": 0.2
+    },
+    {
+      "id": "gs5_drive_layer",
+      "glb": "models/gs5-gbelt.glb",
+      "node": "gs5_drive",
+      "when": {
+        "show_gs5_drive": true
+      },
+      "explode": 0.42
+    },
+    {
+      "id": "gbelt_housing_layer",
+      "glb": "models/gs5-gbelt.glb",
+      "node": "gbelt_housing",
+      "when": {
+        "show_gbelt_housing": true
+      },
+      "explode": 0.55
+    },
+    {
+      "id": "gbelt_logo_layer",
+      "glb": "models/gs5-gbelt.glb",
+      "node": "gbelt_logo",
+      "when": {
+        "show_gbelt_logo": true
+      },
+      "explode": 0.62
+    },
+    {
+      "id": "gbelt_belts_layer",
+      "glb": "models/gs5-gbelt.glb",
+      "node": "gbelt_belts",
+      "when": {
+        "show_gbelt_belts": true
+      },
+      "explode": 0.78
+    }
+  ],
+  "presets": [
+    {
+      "id": "stack-complete",
+      "label": "GS-5 + G-Belt - complete (front 3/4)",
+      "description": "Complete stack as shipped: GS-5 G-Seat with all four pressure panels, rear drive modules and mounting hardware, with the G-Belt bolted behind the headrest via the 100.6 mm centreline holes. 654.5 x 712.4 x 1002 mm overall. Harness tails are off (harness not included).",
+      "view": "front34",
+      "controls": {
+        "show_gs5_shell": true,
+        "show_gs5_mount": true,
+        "show_gs5_back_panels": true,
+        "show_gs5_seat_panels": true,
+        "show_gs5_drive": true,
+        "show_gbelt_housing": true,
+        "show_gbelt_logo": true,
+        "show_gbelt_belts": false
+      }
+    },
+    {
+      "id": "stack-rear",
+      "label": "GS-5 + G-Belt - rear 3/4",
+      "description": "Rear view of the stack: G-BELT logo face, 425 mm wedge housing, GS-5 rear brackets (345 x 270 mm hole pattern), four drive modules with fans, under-seat modules, skid and gussets. Optional belt tails off.",
+      "view": "rear",
+      "controls": {
+        "show_gs5_shell": true,
+        "show_gs5_mount": true,
+        "show_gs5_back_panels": true,
+        "show_gs5_seat_panels": true,
+        "show_gs5_drive": true,
+        "show_gbelt_housing": true,
+        "show_gbelt_logo": true,
+        "show_gbelt_belts": false
+      }
+    },
+    {
+      "id": "stack-belts",
+      "label": "GS-5 + G-Belt - with belt tails",
+      "description": "The combined stack with the optional 72 mm red belt tails shown emerging from the G-Belt's two belt ports and hanging behind the GS-5 drive modules.",
+      "view": "rear",
+      "controls": {
+        "show_gs5_shell": true,
+        "show_gs5_mount": true,
+        "show_gs5_back_panels": true,
+        "show_gs5_seat_panels": true,
+        "show_gs5_drive": true,
+        "show_gbelt_housing": true,
+        "show_gbelt_logo": true,
+        "show_gbelt_belts": true
+      }
+    },
+    {
+      "id": "gs5-front",
+      "label": "GS-5 only - front 3/4",
+      "description": "GS-5 G-Seat alone: 654.5 mm across the shoulder wings, 1002 mm tall, 667 mm deep; wings, harness slots, centre spine, four brushed-aluminium pressure panels and front pedestals.",
+      "view": "front34",
+      "controls": {
+        "show_gs5_shell": true,
+        "show_gs5_mount": true,
+        "show_gs5_back_panels": true,
+        "show_gs5_seat_panels": true,
+        "show_gs5_drive": true,
+        "show_gbelt_housing": false,
+        "show_gbelt_logo": false,
+        "show_gbelt_belts": false
+      }
+    },
+    {
+      "id": "gs5-rear",
+      "label": "GS-5 only - rear 3/4",
+      "description": "GS-5 rear: four actuator modules with fan grilles and GS-5 badges, rear mounting pad, reclined mounting brackets with 4X O9 holes on 345 x 270 mm, floor skid and wedge gussets.",
+      "view": "rear",
+      "controls": {
+        "show_gs5_shell": true,
+        "show_gs5_mount": true,
+        "show_gs5_back_panels": true,
+        "show_gs5_seat_panels": true,
+        "show_gs5_drive": true,
+        "show_gbelt_housing": false,
+        "show_gbelt_logo": false,
+        "show_gbelt_belts": false
+      }
+    },
+    {
+      "id": "gs5-shell",
+      "label": "GS-5 shell only",
+      "description": "Monocoque bucket shell alone: pan, reclined back, headrest, swept shoulder wings, harness pass-through slots, centre spine and lower side tabs.",
+      "view": "front34",
+      "controls": {
+        "show_gs5_shell": true,
+        "show_gs5_mount": false,
+        "show_gs5_back_panels": false,
+        "show_gs5_seat_panels": false,
+        "show_gs5_drive": false,
+        "show_gbelt_housing": false,
+        "show_gbelt_logo": false,
+        "show_gbelt_belts": false
+      }
+    },
+    {
+      "id": "gs5-drive",
+      "label": "GS-5 modules + looms",
+      "description": "Four rear drive modules (two with cooling fans), two under-seat modules, raised GS-5 badges and the four rear cable looms with inline connectors, with shell, panels and mount hidden.",
+      "view": "rear",
+      "controls": {
+        "show_gs5_shell": true,
+        "show_gs5_mount": false,
+        "show_gs5_back_panels": false,
+        "show_gs5_seat_panels": false,
+        "show_gs5_drive": true,
+        "show_gbelt_housing": false,
+        "show_gbelt_logo": false,
+        "show_gbelt_belts": false
+      }
+    },
+    {
+      "id": "gbelt-rear",
+      "label": "G-Belt only - rear (logo side)",
+      "description": "G-Belt alone with the optional belt tails shown, 429 x 104.4 x 151.1 mm device envelope (belts excluded): satin wedge housing, G-BELT logo plate, raised SIMXPERIENCE + G-BELT wordmarks, cables and two 72 mm belt tails.",
+      "view": "rear",
+      "controls": {
+        "show_gs5_shell": false,
+        "show_gs5_mount": false,
+        "show_gs5_back_panels": false,
+        "show_gs5_seat_panels": false,
+        "show_gs5_drive": false,
+        "show_gbelt_housing": true,
+        "show_gbelt_logo": true,
+        "show_gbelt_belts": true
+      }
+    },
+    {
+      "id": "gbelt-body",
+      "label": "G-Belt only - no belts",
+      "description": "G-Belt housing as shipped: 425 mm recessed hole-plane width with 2 mm end caps to 429 mm overall, recessed M6 side bracket holes (39.2 mm from the tall face, 111.8 mm pitch, lower hole 16.6 mm above the bottom), and two M6 headrest holes 100.6 mm apart with the lower hole 18.4 mm above the bottom.",
+      "view": "rear",
+      "controls": {
+        "show_gs5_shell": false,
+        "show_gs5_mount": false,
+        "show_gs5_back_panels": false,
+        "show_gs5_seat_panels": false,
+        "show_gs5_drive": false,
+        "show_gbelt_housing": true,
+        "show_gbelt_logo": true,
+        "show_gbelt_belts": false
+      }
+    },
+    {
+      "id": "gbelt-side",
+      "label": "G-Belt only - side profile",
+      "description": "Side profile of the G-Belt wedge: 145 mm shell height, 104.4 mm deep, 2 mm recessed side holes, belt port and cable exit.",
+      "view": "side",
+      "controls": {
+        "show_gs5_shell": false,
+        "show_gs5_mount": false,
+        "show_gs5_back_panels": false,
+        "show_gs5_seat_panels": false,
+        "show_gs5_drive": false,
+        "show_gbelt_housing": true,
+        "show_gbelt_logo": true,
+        "show_gbelt_belts": false
+      }
+    }
+  ],
+  "explode": {
+    "enabled": true,
+    "max_mm": 560,
+    "label": "Explode"
+  },
+  "camera": {
+    "fov": 30,
+    "default_view": "front34",
+    "views": {
+      "front34": {
+        "label": "3/4 Front",
+        "theta": 0.56,
+        "phi": 0.19,
+        "zoom": 1.0
+      },
+      "rear": {
+        "label": "3/4 Rear (G-Belt)",
+        "theta": 2.64,
+        "phi": 0.2,
+        "zoom": 1.0
+      },
+      "front": {
+        "label": "Front (panels)",
+        "theta": 0.0,
+        "phi": 0.1,
+        "zoom": 1.0
+      },
+      "side": {
+        "label": "Side",
+        "theta": 1.57,
+        "phi": 0.1,
+        "zoom": 1.0
+      }
+    },
+    "view_order": [
+      "front34",
+      "rear",
+      "front",
+      "side",
+      "iso",
+      "top"
+    ],
+    "auto_fit_controls": true,
+    "zoom_min_m": 0.05,
+    "zoom_max_m": 8.0
+  },
+  "build": {
+    "outputs": [
+      "docs/index.html",
+      "exports/simxperience-gs5-gbelt-viewer.html"
+    ]
+  }
+}

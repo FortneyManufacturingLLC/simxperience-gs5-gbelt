@@ -1,0 +1,122 @@
+[
+  {
+    "group": "gs5_back_panels",
+    "name": "GS-5 back pressure panel (5 mm aluminium plate, 150 x 450 mm)",
+    "part_key": "gs5-back-panel",
+    "qty": 2
+  },
+  {
+    "group": "gs5_back_panels",
+    "name": "GS-5 back pressure panel button-head fastener",
+    "part_key": "gs5-back-panel-screw",
+    "qty": 20
+  },
+  {
+    "group": "gs5_mount",
+    "name": "GS-5 front base crossmember, Z = 71.5..151.8 mm, with three centreline holes",
+    "part_key": "gs5-base-beam",
+    "qty": 1
+  },
+  {
+    "group": "gs5_drive",
+    "name": "GS-5 rear drive-module cable loom",
+    "part_key": "gs5-cable",
+    "qty": 4
+  },
+  {
+    "group": "gs5_drive",
+    "name": "GS-5 rear cable inline connector block",
+    "part_key": "gs5-connector",
+    "qty": 4
+  },
+  {
+    "group": "gs5_drive",
+    "name": "GS-5 lower rear drive module housing",
+    "part_key": "gs5-drive-lower",
+    "qty": 2
+  },
+  {
+    "group": "gs5_drive",
+    "name": "GS-5 under-seat drive module housing",
+    "part_key": "gs5-drive-seat",
+    "qty": 2
+  },
+  {
+    "group": "gs5_drive",
+    "name": "GS-5 upper rear drive module housing with fan recess",
+    "part_key": "gs5-drive-upper",
+    "qty": 2
+  },
+  {
+    "group": "gs5_drive",
+    "name": "GS-5 upper drive module cooling fan shroud, hub and 7-blade rotor",
+    "part_key": "gs5-fan",
+    "qty": 2
+  },
+  {
+    "group": "gs5_mount",
+    "name": "GS-5 supplied floor bracket / skid with five longitudinal adjustment slots",
+    "part_key": "gs5-floor-skid",
+    "qty": 1
+  },
+  {
+    "group": "gs5_mount",
+    "name": "GS-5 rear triangular skid gusset",
+    "part_key": "gs5-gusset",
+    "qty": 2
+  },
+  {
+    "group": "gs5_drive",
+    "name": "GS-5 raised module badge lettering",
+    "part_key": "gs5-module-badge",
+    "qty": 4
+  },
+  {
+    "group": "gs5_mount",
+    "name": "GS-5 rear headrest mounting pad with three O8 (5/16 in) centreline G-Belt / headrest holes",
+    "part_key": "gs5-mount-pad",
+    "qty": 1
+  },
+  {
+    "group": "gs5_back_panels",
+    "name": "GS-5 back pressure panel raised circular boss and hub",
+    "part_key": "gs5-panel-boss",
+    "qty": 2
+  },
+  {
+    "group": "gs5_mount",
+    "name": "GS-5 front floor pedestal pod, 71.5 mm tall, with lightening window",
+    "part_key": "gs5-pedestal",
+    "qty": 2
+  },
+  {
+    "group": "gs5_mount",
+    "name": "GS-5 left rear mounting bracket plate (2X O9 main holes + 2X O8 secondary holes, 48.3 mm inset)",
+    "part_key": "gs5-rear-bracket-left",
+    "qty": 1
+  },
+  {
+    "group": "gs5_mount",
+    "name": "GS-5 right rear mounting bracket plate (2X O9 main holes + 2X O8 secondary holes, 48.3 mm inset)",
+    "part_key": "gs5-rear-bracket-right",
+    "qty": 1
+  },
+  {
+    "group": "gs5_seat_panels",
+    "name": "GS-5 seat-bottom pressure panel (5 mm aluminium plate, 150 x 320 mm)",
+    "part_key": "gs5-seat-panel",
+    "qty": 2
+  },
+  {
+    "group": "gs5_seat_panels",
+    "name": "GS-5 seat pressure panel button-head fastener",
+    "part_key": "gs5-seat-panel-screw",
+    "qty": 8
+  },
+  {
+    "group": "gs5_shell",
+    "name": "GS-5 monocoque shell with headrest, shoulder wings, harness slots and centre spine",
+    "part_key": "gs5-shell",
+    "qty": 1
+  }
+]

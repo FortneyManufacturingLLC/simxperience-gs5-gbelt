@@ -1,0 +1,356 @@
+{
+  "envelopes_mm": {
+    "actual_bounds": {
+      "combined": {
+        "max": [
+          327.25,
+          712.4,
+          1002.0
+        ],
+        "min": [
+          -327.25,
+          -0.0,
+          0.0
+        ]
+      },
+      "gbelt_device_combined": {
+        "max": [
+          214.5,
+          712.4,
+          897.45
+        ],
+        "min": [
+          -214.5,
+          608.0,
+          746.35
+        ]
+      },
+      "gbelt_device_local": {
+        "max": [
+          214.5,
+          104.4,
+          75.55
+        ],
+        "min": [
+          -214.5,
+          0.0,
+          -75.55
+        ]
+      },
+      "gs5": {
+        "max": [
+          327.25,
+          667.0,
+          1002.0
+        ],
+        "min": [
+          -327.25,
+          -0.0,
+          0.0
+        ]
+      }
+    },
+    "combined_overall": {
+      "max": [
+        327.25,
+        712.4,
+        1002.0
+      ],
+      "min": [
+        -327.25,
+        0.0,
+        0.0
+      ]
+    },
+    "gbelt_device_combined": {
+      "max": [
+        214.5,
+        712.4,
+        897.45
+      ],
+      "min": [
+        -214.5,
+        608.0,
+        746.35
+      ]
+    },
+    "gbelt_device_local": {
+      "max": [
+        214.5,
+        104.4,
+        75.55
+      ],
+      "min": [
+        -214.5,
+        0.0,
+        -75.55
+      ]
+    },
+    "gbelt_headrest_holes_local": [
+      [
+        0.0,
+        0.0,
+        -54.1
+      ],
+      [
+        0.0,
+        0.0,
+        46.5
+      ]
+    ],
+    "gbelt_mount_offset_mm": [
+      0.0,
+      608.0,
+      821.9
+    ],
+    "gbelt_shell_local": {
+      "max": [
+        214.5,
+        100.8,
+        72.5
+      ],
+      "min": [
+        -214.5,
+        0.0,
+        -72.5
+      ]
+    },
+    "gbelt_side_holes_local": [
+      [
+        -214.5,
+        39.2,
+        -55.9
+      ],
+      [
+        -214.5,
+        39.2,
+        55.9
+      ],
+      [
+        214.5,
+        39.2,
+        -55.9
+      ],
+      [
+        214.5,
+        39.2,
+        55.9
+      ]
+    ],
+    "gbelt_tails_combined": {
+      "max": [
+        136.0,
+        712.4,
+        783.9
+      ],
+      "min": [
+        -136.0,
+        650.6,
+        493.9
+      ]
+    },
+    "gbelt_tails_local": {
+      "max": [
+        136.0,
+        104.4,
+        -38.0
+      ],
+      "min": [
+        -136.0,
+        42.6,
+        -328.0
+      ]
+    },
+    "gbelt_with_tails_local": {
+      "max": [
+        214.5,
+        104.4,
+        75.55
+      ],
+      "min": [
+        -214.5,
+        0.0,
+        -328.0
+      ]
+    },
+    "gs5_back_panel": {
+      "max": [
+        -34.0,
+        512.8,
+        737.8
+      ],
+      "min": [
+        -184.0,
+        354.2,
+        313.2
+      ]
+    },
+    "gs5_centreline_holes_world": [
+      [
+        0.0,
+        608.0,
+        767.8
+      ],
+      [
+        0.0,
+        608.0,
+        868.4
+      ],
+      [
+        0.0,
+        608.0,
+        919.2
+      ]
+    ],
+    "gs5_gbelt_mount_pad": {
+      "max": [
+        48.0,
+        608.0,
+        950.0
+      ],
+      "min": [
+        -48.0,
+        592.0,
+        733.0
+      ]
+    },
+    "gs5_mount_holes_world": {
+      "lower_left": [
+        -172.5,
+        486.887,
+        436.925
+      ],
+      "lower_right": [
+        172.5,
+        486.887,
+        436.925
+      ],
+      "upper_left": [
+        -172.5,
+        579.233,
+        690.642
+      ],
+      "upper_right": [
+        172.5,
+        579.233,
+        690.642
+      ]
+    },
+    "gs5_overall": {
+      "max": [
+        327.25,
+        667.0,
+        1002.0
+      ],
+      "min": [
+        -327.25,
+        0.0,
+        0.0
+      ]
+    },
+    "gs5_rear_brackets": {
+      "max": [
+        230.0,
+        592.1,
+        717.1
+      ],
+      "min": [
+        -230.0,
+        427.8,
+        258.7
+      ]
+    },
+    "gs5_seat_panel": {
+      "max": [
+        166.0,
+        355.0,
+        316.0
+      ],
+      "min": [
+        16.0,
+        35.0,
+        311.0
+      ]
+    },
+    "gs5_secondary_holes_world": {
+      "lower_left": [
+        -177.8,
+        482.099,
+        423.769
+      ],
+      "lower_right": [
+        177.8,
+        482.099,
+        423.769
+      ],
+      "upper_left": [
+        -177.8,
+        568.425,
+        660.948
+      ],
+      "upper_right": [
+        177.8,
+        568.425,
+        660.948
+      ]
+    },
+    "gs5_shell": {
+      "max": [
+        327.25,
+        606.3,
+        1002.0
+      ],
+      "min": [
+        -327.25,
+        0.0,
+        94.0
+      ]
+    },
+    "gs5_skid": {
+      "max": [
+        195.0,
+        667.0,
+        10.0
+      ],
+      "min": [
+        -195.0,
+        52.0,
+        0.0
+      ]
+    }
+  },
+  "frame": "+X right seen from the front, +Y rearward, +Z up from the GS-5 floor; mm",
+  "notes": [
+    "GS-5 envelope 654.5 x 667 x 1002 mm follows SX-GS5-ASM.A sheet 6/6; depth includes the supplied floor-bracket tip.",
+    "G-Belt device envelope 429 x 104.4 x 151.1 mm follows SX-SBT ASM.F sheet 9/10; optional belt and cable tails are excluded.",
+    "The 345 x 270 mm 4X O9 hole pattern and 355.6 x 252.4 mm secondary pattern lie in the 20 deg reclined rear bracket plane; use gs5_mount_holes_world / gs5_secondary_holes_world for world coordinates.",
+    "G-Belt sits 608.0 mm rearward of the GS-5 front lip and 712.4 mm overall when stacked; its 100.6 mm headrest-hole pair (lower hole 18.4 mm above the G-Belt housing bottom, so the local origin is at Z 821.9 mm) shares the GS-5 middle and lowest centreline holes.",
+    "Optional 72 mm red belt tails hang from the optional tail ports to world Z 493.9 mm in the stack; keep clear of a harness bar or rear seat hardware.",
+    "The GS-5 rear pad's three centreline holes are 8.0 mm (5/16 in) clearance drills per the drill template; G-Belt's two M6 holes are modelled 6.5 mm tap drill x 12 mm deep."
+  ],
+  "planning": {
+    "belt_tail_lowest_world_z_mm": 493.9,
+    "gbelt_belt_tail_hang_below_device_local_mm": 252.45,
+    "gbelt_cable_tail_lowest_local_z_mm": -228.36,
+    "gbelt_device_local_mm": [
+      429.0,
+      104.4,
+      151.1
+    ],
+    "gbelt_installed_z_range_mm": [
+      746.35,
+      897.45
+    ],
+    "gs5_alone_mm": [
+      654.5,
+      667.0,
+      1002.0
+    ],
+    "stack_as_shipped_mm": [
+      654.5,
+      712.4,
+      1002.0
+    ]
+  },
+  "product": "simxperience-gs5-gbelt"
+}

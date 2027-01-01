@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "simxperience-gs5-gbelt"
+version = "0.1.0"
+description = "SimXperience GS-5 G-Seat and G-Belt open reference CAD in build123d"
+requires-python = ">=3.11"
+dependencies = [
+  "fortney-cad @ git+https://github.com/FortneyManufacturingLLC/fortney-cad@v0.1.4",
+]
+
+[dependency-groups]
+dev = [
+  "numpy>=2.4.6",
+  "pygltflib>=1.16.5",
+  "pytest>=8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/simxperience_gs5_gbelt"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

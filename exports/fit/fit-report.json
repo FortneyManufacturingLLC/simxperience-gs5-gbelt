@@ -1,0 +1,1521 @@
+{
+  "case": "simxperience-gs5-gbelt",
+  "checks": [
+    {
+      "detail": "GS-5 bbox (-327.25, -0.00, 0.00) .. (327.25, 667.00, 1002.00), size (654.50, 667.00, 1002.00) mm; expected 654.5 x 667.0 x 1002.0 mm.",
+      "name": "gs5_published_envelope_654.5x667x1002",
+      "ok": true
+    },
+    {
+      "detail": "Shell bbox 654.50 x 606.25 x 908.00 mm; spec datums 654.5 across wings, 480.2 lower shell, 420.8 rear shell.",
+      "name": "gs5_shell_654.5_wide_1002_tall",
+      "ok": true
+    },
+    {
+      "detail": "Bracket plate inner edges at X = +/-162.1 mm, 48.3 mm inboard of the 420.8 mm rear shell edges (420.8/2 - 48.3 = 162.1 mm).",
+      "name": "gs5_rear_420.8_and_48.3_inset",
+      "ok": true
+    },
+    {
+      "detail": "4X O9.0 THRU probed in both bracket plates; in-plane pattern 345.0 x 270.0 mm (13.58 x 10.63 in) on the 20 deg reclined back plane.",
+      "name": "gs5_mounting_holes_4x9_345x270",
+      "ok": true
+    },
+    {
+      "detail": "Secondary hole pattern 355.6 x 252.4 mm (14.00 x 9.94 in) probed: 2X O8.0 per plate.",
+      "name": "gs5_secondary_holes_355.6x252.4",
+      "ok": true
+    },
+    {
+      "detail": "Bracket in-plane length 458.40 mm, world Z 283.61 .. 717.10 mm; 82.9 mm below the Z = 800 mm rear shell reference (tilted back plane puts the lower edge at world Z 283.6 mm).",
+      "name": "gs5_bracket_458.4_long_top_at_717.1",
+      "ok": true
+    },
+    {
+      "detail": "Front base crossmember spans Z = 71.50 .. 151.80 mm; two pedestal pods top out at Z = 71.50, 71.50 mm (drawing callouts 71.5 [2.81] and 151.8 [5.98]).",
+      "name": "gs5_base_crossmember_71.5_to_151.8",
+      "ok": true
+    },
+    {
+      "detail": "Three O8.0 clearance holes (5/16 in or 8 mm drill per the template) probed at Z = 767.8, 868.4, 919.2 mm; belt-exit centreline Z = 804.3 mm sits 36.5 mm above the lowest hole; 100.6 mm G-Belt pair (lowest + middle), 50.8 mm to the upper hole.",
+      "name": "gs5_centreline_holes_50.8_100.6_36.5",
+      "ok": true
+    },
+    {
+      "detail": "2 back panels (150 x 450 x 5 mm) + 2 seat panels (150 x 320 x 5 mm).",
+      "name": "gs5_four_pressure_panels",
+      "ok": true
+    },
+    {
+      "detail": "Upper rear modules 2, lower rear 2, under-seat 2, fans 2, looms 4.",
+      "name": "gs5_drive_modules_and_cables",
+      "ok": true
+    },
+    {
+      "detail": "G-Belt device (belts/cable tails excluded) local bbox (-214.50, 0.00, -75.55) .. (214.50, 104.40, 75.55), size (429.00, 104.40, 151.10) mm; expected 429.0 x 104.4 x 151.1 mm.",
+      "name": "gbelt_published_envelope_429x104.4x151.1",
+      "ok": true
+    },
+    {
+      "detail": "Core width 425.00 mm, overall 429.0 mm, 2 mm end caps with O12 x 2 mm recessed side holes.",
+      "name": "gbelt_425_cover_429_overall_2mm_recess",
+      "ok": true
+    },
+    {
+      "detail": "Four O6.5 blind holes probed in the hood (Y = 39.2 mm, Z = -55.9 / 55.9 mm, pitch 111.8 mm, lower hole 16.6 mm above shell bottom).",
+      "name": "gbelt_side_holes_4xM6_39.2_111.8",
+      "ok": true
+    },
+    {
+      "detail": "Two O6.5 blind holes probed at Y = 6 mm (12 mm deep), Z = -54.1 / 46.5 mm; pitch 100.6 mm (3.96 in) and lower hole 18.4 mm above the housing bottom (18.4 [0.72] callout).",
+      "name": "gbelt_headrest_holes_2xM6_100.6_18.4",
+      "ok": true
+    },
+    {
+      "detail": "Two 78.7 x 45.7 mm belt-exit bays on the tall face at X = +/-80 mm, Z = -17.6 mm = 54.9 mm above the housing bottom (54.9 [2.16] callout); 4 rollers fitted.",
+      "name": "gbelt_belt_exits_54.9_above_bottom",
+      "ok": true
+    },
+    {
+      "detail": "Optional belt tails modelled at 72.0 mm wide, under the 75 mm / 3 in limit and the 78.7 mm belt-exit bays; two display tail slots probed under the logo face.",
+      "name": "gbelt_optional_belt_tails_within_75mm_limit",
+      "ok": true
+    },
+    {
+      "detail": "Two O16.0 cable holes at Y = 42.6 mm from the tall face (42.6 [1.68] callout); O24.0 grommets on (-13.6, 13.6) mm centres give 51.2 mm outer width (51.2 [2.02] callout).",
+      "name": "gbelt_cable_exits_51.2_wide_42.6_from_face",
+      "ok": true
+    },
+    {
+      "detail": "Front face Y = 100.8, logo plate Y = 100.8..103.0, G-BELT lettering to Y = 104.4 mm = published 104.4 mm overall depth.",
+      "name": "gbelt_logo_depth_stackup_to_104.4",
+      "ok": true
+    },
+    {
+      "detail": "G-Belt headrest holes [[0.0, 608.0, 767.8], [0.0, 608.0, 868.4]] align with the GS-5 middle + lowest holes; combined overall (-327.25, -0.00, 0.00) .. (327.25, 712.40, 1002.00) mm (712.4 mm deep).",
+      "name": "combined_gbelt_on_gs5_alignment_and_overall",
+      "ok": true
+    },
+    {
+      "detail": "Combined assembly with optional belt tails: 64 GS-5 bodies + 41 G-Belt bodies = 105 instances, 37 unique parts.",
+      "name": "assembly_counts_105_instances_37_parts",
+      "ok": true
+    },
+    {
+      "detail": "35 of 35 printed dimension callouts match the model: GS-5 sheet 15, G-Belt sheet 16, drill template 4; worst delta 0.000 mm.",
+      "name": "drawing_callout_register_35_of_35",
+      "ok": true
+    },
+    {
+      "detail": "GS-5 75 lb (shipping 85 lb), 4,000 Hz, 4 pressure panels; G-Belt 2 motors, 2,000 Hz, 75 mm max belt width, ~22 lb.",
+      "name": "published_product_specs_recorded",
+      "ok": true
+    }
+  ],
+  "datums_mm": {
+    "combined": {
+      "bolt_pattern": "G-Belt 100.6 mm centreline pair = GS-5 middle + lowest centreline holes.",
+      "gbelt_device_z_range_world_mm": [
+        746.35,
+        897.45
+      ],
+      "gbelt_headrest_holes_world_mm": [
+        [
+          0.0,
+          608.0,
+          767.8
+        ],
+        [
+          0.0,
+          608.0,
+          868.4
+        ]
+      ],
+      "gbelt_origin_mm": [
+        0.0,
+        608.0,
+        821.9
+      ],
+      "gbelt_origin_note": "G-Belt local (0, 0, 0) sits on the GS-5 rear mounting pad centreline, facing rearward.",
+      "gs5_centreline_holes_world_mm": [
+        [
+          0.0,
+          608.0,
+          767.8
+        ],
+        [
+          0.0,
+          608.0,
+          868.4
+        ],
+        [
+          0.0,
+          608.0,
+          919.2
+        ]
+      ],
+      "overall_depth_mm": 712.4
+    },
+    "drawing_callouts": {
+      "callouts": [
+        {
+          "callout": "1002 [39.45]",
+          "delta_mm": 0.0,
+          "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+          "inch": 39.45,
+          "metric_mm": 1002.0,
+          "modelled_mm": 1002.0,
+          "ok": true,
+          "role": "overall height, floor to headrest top",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "667 [26.26]",
+          "delta_mm": 0.0,
+          "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+          "inch": 26.26,
+          "metric_mm": 667.0,
+          "modelled_mm": 667.0,
+          "ok": true,
+          "role": "overall depth, front lip to skid/bracket rear tip",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "654.5 [25.77]",
+          "delta_mm": 0.0,
+          "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+          "inch": 25.77,
+          "metric_mm": 654.5,
+          "modelled_mm": 654.5,
+          "ok": true,
+          "role": "overall width across the swept shoulder wings",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "480.2 [18.91]",
+          "delta_mm": 0.0,
+          "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+          "inch": 18.91,
+          "metric_mm": 480.2,
+          "modelled_mm": 480.2,
+          "ok": true,
+          "role": "lower / main shell width",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "420.8 [16.57]",
+          "delta_mm": 0.0,
+          "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+          "inch": 16.57,
+          "metric_mm": 420.8,
+          "modelled_mm": 420.8,
+          "ok": true,
+          "role": "rear shell width at shoulder/bracket reference",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "48.3 [1.90]",
+          "delta_mm": -0.0,
+          "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+          "inch": 1.9,
+          "metric_mm": 48.3,
+          "modelled_mm": 48.3,
+          "ok": true,
+          "role": "rear shell edge to bracket plate inner edge (420.8/2 - 48.3 = 162.1)",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "345 [13.58]",
+          "delta_mm": 0.0,
+          "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+          "inch": 13.58,
+          "metric_mm": 345.0,
+          "modelled_mm": 345.0,
+          "ok": true,
+          "role": "4X O9 main mounting-hole horizontal pitch (in bracket plane)",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "270 [10.63]",
+          "delta_mm": 0.0,
+          "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+          "inch": 10.63,
+          "metric_mm": 270.0,
+          "modelled_mm": 270.0,
+          "ok": true,
+          "role": "4X O9 main mounting-hole vertical pitch (in bracket plane)",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "355.6 [14.00]",
+          "delta_mm": 0.0,
+          "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+          "inch": 14.0,
+          "metric_mm": 355.6,
+          "modelled_mm": 355.6,
+          "ok": true,
+          "role": "secondary hole horizontal pitch (in bracket plane)",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "252.4 [9.94]",
+          "delta_mm": 0.0,
+          "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+          "inch": 9.94,
+          "metric_mm": 252.4,
+          "modelled_mm": 252.4,
+          "ok": true,
+          "role": "secondary hole vertical pitch (in bracket plane)",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "4X O0.35 [9] THRU",
+          "delta_mm": 0.0,
+          "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+          "inch": 0.35,
+          "metric_mm": 9.0,
+          "modelled_mm": 9.0,
+          "ok": true,
+          "role": "main mounting holes (metric bracket 9 mm rounded; 0.35 in = 8.89 mm)",
+          "tolerance_mm": 0.15
+        },
+        {
+          "callout": "82.9 [3.26]",
+          "delta_mm": 0.0,
+          "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+          "inch": 3.26,
+          "metric_mm": 82.9,
+          "modelled_mm": 82.9,
+          "ok": true,
+          "role": "rear shell reference to bracket top",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "458.4 [18.05]",
+          "delta_mm": 0.0,
+          "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+          "inch": 18.05,
+          "metric_mm": 458.4,
+          "modelled_mm": 458.4,
+          "ok": true,
+          "role": "bracket length in the reclined bracket plane",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "151.8 [5.98]",
+          "delta_mm": 0.0,
+          "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+          "inch": 5.98,
+          "metric_mm": 151.8,
+          "modelled_mm": 151.8,
+          "ok": true,
+          "role": "front view: floor to top of base crossmember",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "71.5 [2.81]",
+          "delta_mm": 0.0,
+          "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+          "inch": 2.81,
+          "metric_mm": 71.5,
+          "modelled_mm": 71.5,
+          "ok": true,
+          "role": "front view: floor to bottom of base crossmember / pedestal top",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "429.0 [16.89]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": 16.89,
+          "metric_mm": 429.0,
+          "modelled_mm": 429.0,
+          "ok": true,
+          "role": "overall width",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "104.4 [4.11]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": 4.11,
+          "metric_mm": 104.4,
+          "modelled_mm": 104.4,
+          "ok": true,
+          "role": "overall depth, tall face to rear logo face",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "151.1 [5.95]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": 5.95,
+          "metric_mm": 151.1,
+          "modelled_mm": 151.1,
+          "ok": true,
+          "role": "overall height including top caps and feet",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "425.0 [16.73]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": 16.73,
+          "metric_mm": 425.0,
+          "modelled_mm": 425.0,
+          "ok": true,
+          "role": "width across side mounting-hole planes (holes recessed from 429 cover edges)",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "2.0 [0.08]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": 0.08,
+          "metric_mm": 2.0,
+          "modelled_mm": 2.0,
+          "ok": true,
+          "role": "side hole recess from the cover edges / end-cap thickness",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "39.2 [1.54]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": 1.54,
+          "metric_mm": 39.2,
+          "modelled_mm": 39.2,
+          "ok": true,
+          "role": "side mounting-hole centreline from the tall face",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "111.8 [4.40]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": 4.4,
+          "metric_mm": 111.8,
+          "modelled_mm": 111.8,
+          "ok": true,
+          "role": "4X M6 side mounting-hole vertical pitch",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "16.6 [0.65]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": 0.65,
+          "metric_mm": 16.6,
+          "modelled_mm": 16.6,
+          "ok": true,
+          "role": "lower side mounting hole above the housing bottom",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "18.4 [0.72]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": 0.72,
+          "metric_mm": 18.4,
+          "modelled_mm": 18.4,
+          "ok": true,
+          "role": "lower headrest mounting hole above the housing bottom",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "100.6 [3.96]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": 3.96,
+          "metric_mm": 100.6,
+          "modelled_mm": 100.6,
+          "ok": true,
+          "role": "2X M6 headrest mounting-hole vertical pitch",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "54.9 [2.16]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": 2.16,
+          "metric_mm": 54.9,
+          "modelled_mm": 54.9,
+          "ok": true,
+          "role": "approximate perpendicular belt exit location above the housing bottom",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "42.6 [1.68]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": 1.68,
+          "metric_mm": 42.6,
+          "modelled_mm": 42.6,
+          "ok": true,
+          "role": "cable exit centreline from the tall face",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "51.2 [2.02]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": 2.02,
+          "metric_mm": 51.2,
+          "modelled_mm": 51.2,
+          "ok": true,
+          "role": "cable exit outer width across the two grommets",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "12 mm max depth",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": null,
+          "metric_mm": 12.0,
+          "modelled_mm": 12.0,
+          "ok": true,
+          "role": "2X M6 headrest hole maximum screw insertion depth",
+          "tolerance_mm": 0.01
+        },
+        {
+          "callout": "12 mm max depth",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": null,
+          "metric_mm": 12.0,
+          "modelled_mm": 12.0,
+          "ok": true,
+          "role": "4X M6 side bracket hole maximum screw insertion depth",
+          "tolerance_mm": 0.01
+        },
+        {
+          "callout": "3 in [75 mm]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+          "inch": null,
+          "metric_mm": 75.0,
+          "modelled_mm": 75.0,
+          "ok": true,
+          "role": "maximum belt width; modelled optional belt is 72 mm",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "50.8 [2.00]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt / GS-5 headrest drill template (4/17/20)",
+          "inch": 2.0,
+          "metric_mm": 50.8,
+          "modelled_mm": 50.8,
+          "ok": true,
+          "role": "upper to middle existing centreline hole",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "100.6 [4.0]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt / GS-5 headrest drill template (4/17/20)",
+          "inch": 4.0,
+          "metric_mm": 100.6,
+          "modelled_mm": 100.6,
+          "ok": true,
+          "role": "G-Belt mounting-hole pair, middle to lowest (metric 100.6 mm; 4.0 in label = 101.6 mm)",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "36.5 [1.44]",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt / GS-5 headrest drill template (4/17/20)",
+          "inch": 1.44,
+          "metric_mm": 36.5,
+          "modelled_mm": 36.5,
+          "ok": true,
+          "role": "belt-exit centreline above the lowest hole",
+          "tolerance_mm": 0.05
+        },
+        {
+          "callout": "5/16 in or 8 mm dia",
+          "delta_mm": 0.0,
+          "drawing": "G-Belt / GS-5 headrest drill template (4/17/20)",
+          "inch": null,
+          "metric_mm": 8.0,
+          "modelled_mm": 8.0,
+          "ok": true,
+          "role": "three centreline clearance holes in the GS-5 (5/16 in = 7.94 mm)",
+          "tolerance_mm": 0.1
+        }
+      ],
+      "count": 35,
+      "failed": [],
+      "groups": {
+        "drill_template": [
+          {
+            "callout": "50.8 [2.00]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt / GS-5 headrest drill template (4/17/20)",
+            "inch": 2.0,
+            "metric_mm": 50.8,
+            "modelled_mm": 50.8,
+            "ok": true,
+            "role": "upper to middle existing centreline hole",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "100.6 [4.0]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt / GS-5 headrest drill template (4/17/20)",
+            "inch": 4.0,
+            "metric_mm": 100.6,
+            "modelled_mm": 100.6,
+            "ok": true,
+            "role": "G-Belt mounting-hole pair, middle to lowest (metric 100.6 mm; 4.0 in label = 101.6 mm)",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "36.5 [1.44]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt / GS-5 headrest drill template (4/17/20)",
+            "inch": 1.44,
+            "metric_mm": 36.5,
+            "modelled_mm": 36.5,
+            "ok": true,
+            "role": "belt-exit centreline above the lowest hole",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "5/16 in or 8 mm dia",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt / GS-5 headrest drill template (4/17/20)",
+            "inch": null,
+            "metric_mm": 8.0,
+            "modelled_mm": 8.0,
+            "ok": true,
+            "role": "three centreline clearance holes in the GS-5 (5/16 in = 7.94 mm)",
+            "tolerance_mm": 0.1
+          }
+        ],
+        "gbelt_sheet": [
+          {
+            "callout": "429.0 [16.89]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": 16.89,
+            "metric_mm": 429.0,
+            "modelled_mm": 429.0,
+            "ok": true,
+            "role": "overall width",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "104.4 [4.11]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": 4.11,
+            "metric_mm": 104.4,
+            "modelled_mm": 104.4,
+            "ok": true,
+            "role": "overall depth, tall face to rear logo face",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "151.1 [5.95]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": 5.95,
+            "metric_mm": 151.1,
+            "modelled_mm": 151.1,
+            "ok": true,
+            "role": "overall height including top caps and feet",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "425.0 [16.73]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": 16.73,
+            "metric_mm": 425.0,
+            "modelled_mm": 425.0,
+            "ok": true,
+            "role": "width across side mounting-hole planes (holes recessed from 429 cover edges)",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "2.0 [0.08]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": 0.08,
+            "metric_mm": 2.0,
+            "modelled_mm": 2.0,
+            "ok": true,
+            "role": "side hole recess from the cover edges / end-cap thickness",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "39.2 [1.54]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": 1.54,
+            "metric_mm": 39.2,
+            "modelled_mm": 39.2,
+            "ok": true,
+            "role": "side mounting-hole centreline from the tall face",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "111.8 [4.40]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": 4.4,
+            "metric_mm": 111.8,
+            "modelled_mm": 111.8,
+            "ok": true,
+            "role": "4X M6 side mounting-hole vertical pitch",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "16.6 [0.65]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": 0.65,
+            "metric_mm": 16.6,
+            "modelled_mm": 16.6,
+            "ok": true,
+            "role": "lower side mounting hole above the housing bottom",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "18.4 [0.72]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": 0.72,
+            "metric_mm": 18.4,
+            "modelled_mm": 18.4,
+            "ok": true,
+            "role": "lower headrest mounting hole above the housing bottom",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "100.6 [3.96]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": 3.96,
+            "metric_mm": 100.6,
+            "modelled_mm": 100.6,
+            "ok": true,
+            "role": "2X M6 headrest mounting-hole vertical pitch",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "54.9 [2.16]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": 2.16,
+            "metric_mm": 54.9,
+            "modelled_mm": 54.9,
+            "ok": true,
+            "role": "approximate perpendicular belt exit location above the housing bottom",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "42.6 [1.68]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": 1.68,
+            "metric_mm": 42.6,
+            "modelled_mm": 42.6,
+            "ok": true,
+            "role": "cable exit centreline from the tall face",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "51.2 [2.02]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": 2.02,
+            "metric_mm": 51.2,
+            "modelled_mm": 51.2,
+            "ok": true,
+            "role": "cable exit outer width across the two grommets",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "12 mm max depth",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": null,
+            "metric_mm": 12.0,
+            "modelled_mm": 12.0,
+            "ok": true,
+            "role": "2X M6 headrest hole maximum screw insertion depth",
+            "tolerance_mm": 0.01
+          },
+          {
+            "callout": "12 mm max depth",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": null,
+            "metric_mm": 12.0,
+            "modelled_mm": 12.0,
+            "ok": true,
+            "role": "4X M6 side bracket hole maximum screw insertion depth",
+            "tolerance_mm": 0.01
+          },
+          {
+            "callout": "3 in [75 mm]",
+            "delta_mm": 0.0,
+            "drawing": "G-Belt sheet 9/10 (SX-SBT ASM.F)",
+            "inch": null,
+            "metric_mm": 75.0,
+            "modelled_mm": 75.0,
+            "ok": true,
+            "role": "maximum belt width; modelled optional belt is 72 mm",
+            "tolerance_mm": 0.05
+          }
+        ],
+        "gs5_sheet": [
+          {
+            "callout": "1002 [39.45]",
+            "delta_mm": 0.0,
+            "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+            "inch": 39.45,
+            "metric_mm": 1002.0,
+            "modelled_mm": 1002.0,
+            "ok": true,
+            "role": "overall height, floor to headrest top",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "667 [26.26]",
+            "delta_mm": 0.0,
+            "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+            "inch": 26.26,
+            "metric_mm": 667.0,
+            "modelled_mm": 667.0,
+            "ok": true,
+            "role": "overall depth, front lip to skid/bracket rear tip",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "654.5 [25.77]",
+            "delta_mm": 0.0,
+            "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+            "inch": 25.77,
+            "metric_mm": 654.5,
+            "modelled_mm": 654.5,
+            "ok": true,
+            "role": "overall width across the swept shoulder wings",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "480.2 [18.91]",
+            "delta_mm": 0.0,
+            "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+            "inch": 18.91,
+            "metric_mm": 480.2,
+            "modelled_mm": 480.2,
+            "ok": true,
+            "role": "lower / main shell width",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "420.8 [16.57]",
+            "delta_mm": 0.0,
+            "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+            "inch": 16.57,
+            "metric_mm": 420.8,
+            "modelled_mm": 420.8,
+            "ok": true,
+            "role": "rear shell width at shoulder/bracket reference",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "48.3 [1.90]",
+            "delta_mm": -0.0,
+            "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+            "inch": 1.9,
+            "metric_mm": 48.3,
+            "modelled_mm": 48.3,
+            "ok": true,
+            "role": "rear shell edge to bracket plate inner edge (420.8/2 - 48.3 = 162.1)",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "345 [13.58]",
+            "delta_mm": 0.0,
+            "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+            "inch": 13.58,
+            "metric_mm": 345.0,
+            "modelled_mm": 345.0,
+            "ok": true,
+            "role": "4X O9 main mounting-hole horizontal pitch (in bracket plane)",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "270 [10.63]",
+            "delta_mm": 0.0,
+            "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+            "inch": 10.63,
+            "metric_mm": 270.0,
+            "modelled_mm": 270.0,
+            "ok": true,
+            "role": "4X O9 main mounting-hole vertical pitch (in bracket plane)",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "355.6 [14.00]",
+            "delta_mm": 0.0,
+            "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+            "inch": 14.0,
+            "metric_mm": 355.6,
+            "modelled_mm": 355.6,
+            "ok": true,
+            "role": "secondary hole horizontal pitch (in bracket plane)",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "252.4 [9.94]",
+            "delta_mm": 0.0,
+            "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+            "inch": 9.94,
+            "metric_mm": 252.4,
+            "modelled_mm": 252.4,
+            "ok": true,
+            "role": "secondary hole vertical pitch (in bracket plane)",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "4X O0.35 [9] THRU",
+            "delta_mm": 0.0,
+            "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+            "inch": 0.35,
+            "metric_mm": 9.0,
+            "modelled_mm": 9.0,
+            "ok": true,
+            "role": "main mounting holes (metric bracket 9 mm rounded; 0.35 in = 8.89 mm)",
+            "tolerance_mm": 0.15
+          },
+          {
+            "callout": "82.9 [3.26]",
+            "delta_mm": 0.0,
+            "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+            "inch": 3.26,
+            "metric_mm": 82.9,
+            "modelled_mm": 82.9,
+            "ok": true,
+            "role": "rear shell reference to bracket top",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "458.4 [18.05]",
+            "delta_mm": 0.0,
+            "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+            "inch": 18.05,
+            "metric_mm": 458.4,
+            "modelled_mm": 458.4,
+            "ok": true,
+            "role": "bracket length in the reclined bracket plane",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "151.8 [5.98]",
+            "delta_mm": 0.0,
+            "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+            "inch": 5.98,
+            "metric_mm": 151.8,
+            "modelled_mm": 151.8,
+            "ok": true,
+            "role": "front view: floor to top of base crossmember",
+            "tolerance_mm": 0.05
+          },
+          {
+            "callout": "71.5 [2.81]",
+            "delta_mm": 0.0,
+            "drawing": "GS-5 sheet 6/6 (SX-GS5-ASM.A)",
+            "inch": 2.81,
+            "metric_mm": 71.5,
+            "modelled_mm": 71.5,
+            "ok": true,
+            "role": "front view: floor to bottom of base crossmember / pedestal top",
+            "tolerance_mm": 0.05
+          }
+        ]
+      },
+      "ok": true
+    },
+    "frame": "+X right seen from the front, +Y rearward, +Z up from the GS-5 floor; mm",
+    "gbelt": {
+      "belt": {
+        "bay_centres_x_mm": [
+          -80.0,
+          80.0
+        ],
+        "bay_size_mm": [
+          78.7,
+          45.7,
+          12.0
+        ],
+        "belt_exit_above_bottom_mm": 54.9,
+        "belt_exit_local_z_mm": -17.6,
+        "exit_count": 2,
+        "max_belt_width_mm": 75.0,
+        "modelled_belt_width_mm": 72.0,
+        "optional_tail_port_centres_x_mm": [
+          -100.0,
+          100.0
+        ],
+        "optional_tail_port_width_mm": 80.0,
+        "suggested_exit_x_mm": [
+          -80.0,
+          80.0
+        ],
+        "tail_length_mm": 290.0
+      },
+      "cable_exits": {
+        "centres_x_mm": [
+          -13.6,
+          13.6
+        ],
+        "count": 2,
+        "grommet_id_mm": 16.0,
+        "grommet_od_mm": 24.0,
+        "modelled_outer_span_mm": 51.2,
+        "overall_width_mm": 51.2,
+        "tail_length_mm": 170.0,
+        "y_from_tall_face_mm": 42.6
+      },
+      "cover_edge_width_mm": 425.0,
+      "depth_buildup_mm": {
+        "front_face_y": 100.8,
+        "logo_plate_face_y": 103.0,
+        "overall_y": 104.4,
+        "tall_face_y": 0.0
+      },
+      "headrest_holes": {
+        "centres_local_mm": [
+          [
+            0.0,
+            0.0,
+            -54.1
+          ],
+          [
+            0.0,
+            0.0,
+            46.5
+          ]
+        ],
+        "count": 2,
+        "lower_above_bottom_mm": 18.4,
+        "max_insertion_mm": 12.0,
+        "pair_center_local_z_mm": -3.8,
+        "pitch_in": 3.96,
+        "pitch_z_mm": 100.6,
+        "tap_drill_mm": 6.5,
+        "thread": "M6 x 1"
+      },
+      "motors": 2,
+      "price_usd": 1299.0,
+      "product_weight_lb": 22.0,
+      "published_envelope_in": [
+        16.89,
+        4.11,
+        5.95
+      ],
+      "published_envelope_mm": [
+        429.0,
+        104.4,
+        151.1
+      ],
+      "shell_height_mm": 145.0,
+      "side_hole_recess_mm": 2.0,
+      "side_holes": {
+        "centres_local_mm": [
+          [
+            -214.5,
+            39.2,
+            -55.9
+          ],
+          [
+            -214.5,
+            39.2,
+            55.9
+          ],
+          [
+            214.5,
+            39.2,
+            -55.9
+          ],
+          [
+            214.5,
+            39.2,
+            55.9
+          ]
+        ],
+        "count": 4,
+        "lower_above_shell_bottom_mm": 16.6,
+        "max_insertion_mm": 12.0,
+        "per_end": 2,
+        "pitch_z_mm": 111.8,
+        "thread": "M6 x 1",
+        "y_from_tall_face_mm": 39.2
+      },
+      "update_rate_hz": 2000
+    },
+    "gs5": {
+      "base_crossmember_z_mm": [
+        71.5,
+        151.8
+      ],
+      "bracket_bottom_z_mm": 258.7,
+      "bracket_inner_inset_from_rear_shell_mm": 48.3,
+      "bracket_inner_x_mm": 162.1,
+      "bracket_length_mm": 458.4,
+      "bracket_outer_x_mm": 230.0,
+      "bracket_top_gap_mm": 82.9,
+      "bracket_top_z_mm": 717.1,
+      "centreline_holes": {
+        "belt_centreline_z_mm": 804.3,
+        "dia_mm": 8.0,
+        "drill_note": "5/16 in (7.94 mm) or 8 mm drilled clearance holes per the drill template; modelled 8.0 mm through the pad.",
+        "extra_pair_pitch_mm": 50.8,
+        "gbelt_pair_pitch_mm": 100.6,
+        "lowest_below_belt_centreline_mm": 36.5,
+        "note": "G-Belt bolts to the middle + lowest holes (100.6 mm apart); the upper hole is 50.8 mm above the middle one.",
+        "zs_mm": [
+          767.8,
+          868.4,
+          919.2
+        ]
+      },
+      "drive_modules": {
+        "lower_rear": 2,
+        "under_seat": 2,
+        "upper_rear": 2
+      },
+      "lower_shell_width_mm": 480.2,
+      "mount_holes": {
+        "centres_world_mm": {
+          "lower_left": [
+            -172.5,
+            486.887,
+            436.925
+          ],
+          "lower_right": [
+            172.5,
+            486.887,
+            436.925
+          ],
+          "upper_left": [
+            -172.5,
+            579.233,
+            690.642
+          ],
+          "upper_right": [
+            172.5,
+            579.233,
+            690.642
+          ]
+        },
+        "count": 4,
+        "dia_in": 0.35,
+        "dia_mm": 9.0,
+        "pattern_in": [
+          13.58,
+          10.63
+        ],
+        "pattern_mm": [
+          345.0,
+          270.0
+        ]
+      },
+      "panel_sizes_mm": {
+        "back": [
+          150.0,
+          450.0,
+          5.0
+        ],
+        "seat": [
+          150.0,
+          320.0,
+          5.0
+        ]
+      },
+      "plate_width_mm": [
+        67.9,
+        67.9
+      ],
+      "pressure_panels": 4,
+      "price_usd": 2999.0,
+      "product_weight_lb": 75.0,
+      "published_envelope_in": [
+        25.77,
+        26.26,
+        39.45
+      ],
+      "published_envelope_mm": [
+        654.5,
+        667.0,
+        1002.0
+      ],
+      "rear_shell_top_z_mm": 800.0,
+      "rear_shell_width_mm": 420.8,
+      "recline_deg": 20.0,
+      "recline_note": "Rear bracket hole patterns and bracket height are in-plane dimensions on the 20 deg reclined back plane.",
+      "secondary_holes": {
+        "centres_world_mm": {
+          "lower_left": [
+            -177.8,
+            482.099,
+            423.769
+          ],
+          "lower_right": [
+            177.8,
+            482.099,
+            423.769
+          ],
+          "upper_left": [
+            -177.8,
+            568.425,
+            660.948
+          ],
+          "upper_right": [
+            177.8,
+            568.425,
+            660.948
+          ]
+        },
+        "count": 4,
+        "dia_mm": 8.0,
+        "pattern_in": [
+          14.0,
+          9.94
+        ],
+        "pattern_mm": [
+          355.6,
+          252.4
+        ]
+      },
+      "shipping_weight_lb": 85.0,
+      "update_rate_hz": 4000
+    }
+  },
+  "envelopes_mm": {
+    "actual_bounds": {
+      "combined": {
+        "max": [
+          327.25,
+          712.4,
+          1002.0
+        ],
+        "min": [
+          -327.25,
+          -0.0,
+          0.0
+        ]
+      },
+      "gbelt_device_combined": {
+        "max": [
+          214.5,
+          712.4,
+          897.45
+        ],
+        "min": [
+          -214.5,
+          608.0,
+          746.35
+        ]
+      },
+      "gbelt_device_local": {
+        "max": [
+          214.5,
+          104.4,
+          75.55
+        ],
+        "min": [
+          -214.5,
+          0.0,
+          -75.55
+        ]
+      },
+      "gs5": {
+        "max": [
+          327.25,
+          667.0,
+          1002.0
+        ],
+        "min": [
+          -327.25,
+          -0.0,
+          0.0
+        ]
+      }
+    },
+    "combined_overall": {
+      "max": [
+        327.25,
+        712.4,
+        1002.0
+      ],
+      "min": [
+        -327.25,
+        0.0,
+        0.0
+      ]
+    },
+    "gbelt_device_combined": {
+      "max": [
+        214.5,
+        712.4,
+        897.45
+      ],
+      "min": [
+        -214.5,
+        608.0,
+        746.35
+      ]
+    },
+    "gbelt_device_local": {
+      "max": [
+        214.5,
+        104.4,
+        75.55
+      ],
+      "min": [
+        -214.5,
+        0.0,
+        -75.55
+      ]
+    },
+    "gbelt_headrest_holes_local": [
+      [
+        0.0,
+        0.0,
+        -54.1
+      ],
+      [
+        0.0,
+        0.0,
+        46.5
+      ]
+    ],
+    "gbelt_mount_offset_mm": [
+      0.0,
+      608.0,
+      821.9
+    ],
+    "gbelt_shell_local": {
+      "max": [
+        214.5,
+        100.8,
+        72.5
+      ],
+      "min": [
+        -214.5,
+        0.0,
+        -72.5
+      ]
+    },
+    "gbelt_side_holes_local": [
+      [
+        -214.5,
+        39.2,
+        -55.9
+      ],
+      [
+        -214.5,
+        39.2,
+        55.9
+      ],
+      [
+        214.5,
+        39.2,
+        -55.9
+      ],
+      [
+        214.5,
+        39.2,
+        55.9
+      ]
+    ],
+    "gbelt_tails_combined": {
+      "max": [
+        136.0,
+        712.4,
+        783.9
+      ],
+      "min": [
+        -136.0,
+        650.6,
+        493.9
+      ]
+    },
+    "gbelt_tails_local": {
+      "max": [
+        136.0,
+        104.4,
+        -38.0
+      ],
+      "min": [
+        -136.0,
+        42.6,
+        -328.0
+      ]
+    },
+    "gbelt_with_tails_local": {
+      "max": [
+        214.5,
+        104.4,
+        75.55
+      ],
+      "min": [
+        -214.5,
+        0.0,
+        -328.0
+      ]
+    },
+    "gs5_back_panel": {
+      "max": [
+        -34.0,
+        512.8,
+        737.8
+      ],
+      "min": [
+        -184.0,
+        354.2,
+        313.2
+      ]
+    },
+    "gs5_centreline_holes_world": [
+      [
+        0.0,
+        608.0,
+        767.8
+      ],
+      [
+        0.0,
+        608.0,
+        868.4
+      ],
+      [
+        0.0,
+        608.0,
+        919.2
+      ]
+    ],
+    "gs5_gbelt_mount_pad": {
+      "max": [
+        48.0,
+        608.0,
+        950.0
+      ],
+      "min": [
+        -48.0,
+        592.0,
+        733.0
+      ]
+    },
+    "gs5_mount_holes_world": {
+      "lower_left": [
+        -172.5,
+        486.887,
+        436.925
+      ],
+      "lower_right": [
+        172.5,
+        486.887,
+        436.925
+      ],
+      "upper_left": [
+        -172.5,
+        579.233,
+        690.642
+      ],
+      "upper_right": [
+        172.5,
+        579.233,
+        690.642
+      ]
+    },
+    "gs5_overall": {
+      "max": [
+        327.25,
+        667.0,
+        1002.0
+      ],
+      "min": [
+        -327.25,
+        0.0,
+        0.0
+      ]
+    },
+    "gs5_rear_brackets": {
+      "max": [
+        230.0,
+        592.1,
+        717.1
+      ],
+      "min": [
+        -230.0,
+        427.8,
+        258.7
+      ]
+    },
+    "gs5_seat_panel": {
+      "max": [
+        166.0,
+        355.0,
+        316.0
+      ],
+      "min": [
+        16.0,
+        35.0,
+        311.0
+      ]
+    },
+    "gs5_secondary_holes_world": {
+      "lower_left": [
+        -177.8,
+        482.099,
+        423.769
+      ],
+      "lower_right": [
+        177.8,
+        482.099,
+        423.769
+      ],
+      "upper_left": [
+        -177.8,
+        568.425,
+        660.948
+      ],
+      "upper_right": [
+        177.8,
+        568.425,
+        660.948
+      ]
+    },
+    "gs5_shell": {
+      "max": [
+        327.25,
+        606.3,
+        1002.0
+      ],
+      "min": [
+        -327.25,
+        0.0,
+        94.0
+      ]
+    },
+    "gs5_skid": {
+      "max": [
+        195.0,
+        667.0,
+        10.0
+      ],
+      "min": [
+        -195.0,
+        52.0,
+        0.0
+      ]
+    }
+  },
+  "ok": true
+}

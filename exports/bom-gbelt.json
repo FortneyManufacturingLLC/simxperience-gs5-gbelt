@@ -1,0 +1,86 @@
+[
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt belt-exit bay roller",
+    "part_key": "gbelt-bay-roller",
+    "qty": 4
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt braided cable tail",
+    "part_key": "gbelt-cable",
+    "qty": 2
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt underside O24 x O16 cable-exit grommet (51.2 mm outer pair span)",
+    "part_key": "gbelt-cable-grommet",
+    "qty": 2
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt left end cap (2 mm recessed side-hole plane) with two M6 side bracket holes",
+    "part_key": "gbelt-endcap-left",
+    "qty": 1
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt right end cap (2 mm recessed side-hole plane) with two M6 side bracket holes",
+    "part_key": "gbelt-endcap-right",
+    "qty": 1
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt rubber foot",
+    "part_key": "gbelt-foot",
+    "qty": 4
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt wedge housing core (425 mm hole-plane width, 145 mm shell height, 100.8 mm shell depth)",
+    "part_key": "gbelt-hood",
+    "qty": 1
+  },
+  {
+    "group": "gbelt_logo",
+    "name": "G-Belt raised G-BELT wordmark",
+    "part_key": "gbelt-logo-gbelt",
+    "qty": 1
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt raised logo plate on the rear-facing wedge face",
+    "part_key": "gbelt-logo-plate",
+    "qty": 1
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt logo plate button-head screw",
+    "part_key": "gbelt-logo-screw",
+    "qty": 4
+  },
+  {
+    "group": "gbelt_logo",
+    "name": "G-Belt raised SIMXPERIENCE wordmark",
+    "part_key": "gbelt-logo-simxperience",
+    "qty": 1
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt optional belt-tail exit trim under the logo face",
+    "part_key": "gbelt-port-trim",
+    "qty": 2
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt tall-face flush screw and washer",
+    "part_key": "gbelt-tall-fastener",
+    "qty": 8
+  },
+  {
+    "group": "gbelt_housing",
+    "name": "G-Belt top cover screw cap",
+    "part_key": "gbelt-top-screw",
+    "qty": 3
+  }
+]
