@@ -47,16 +47,21 @@ MANIFEST = ROOT / "viewer.json"
 
 #: part key -> material family
 MATERIAL_FAMILY: dict[str, str] = {
-    "gs5-shell": "composite",
-    "gs5-mount-pad": "anodized",
-    "gs5-rear-bracket-left": "bracket",
-    "gs5-rear-bracket-right": "bracket",
-    "gs5-floor-skid": "skid",
-    "gs5-base-beam": "bracket",
-    "gs5-pedestal": "skid",
-    "gs5-gusset": "skid",
+    "gs5-back-shell": "composite",
+    "gs5-headrest": "composite",
+    "gs5-spine": "composite",
+    "gs5-seat-pan": "composite",
+    "gs5-side-bolster": "composite",
+    "gs5-wing-inner": "composite",
+    "gs5-wing-outer": "composite",
+    "gs5-harness-trim": "rubber",
+    "gs5-sheet-bolt": "fastener_black",
+    "gs5-mount-pad": "skid",
+    "gs5-rear-bracket-left": "skid",
+    "gs5-rear-bracket-right": "skid",
+    "gs5-floor-bracket": "skid",
+    "gs5-front-bracket": "skid",
     "gs5-back-panel": "panel",
-    "gs5-panel-boss": "panel_trim",
     "gs5-back-panel-screw": "fastener_black",
     "gs5-seat-panel": "panel",
     "gs5-seat-panel-screw": "fastener_black",
@@ -88,11 +93,11 @@ MATERIAL_FAMILY: dict[str, str] = {
 
 #: material family -> (name suffix, linear RGB, metallic, roughness)
 MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float]] = {
-    "composite": ("gs5_black_composite", (0.014, 0.014, 0.017), 0.18, 0.52),
+    "composite": ("gs5_coated_sheet_aluminium", (0.016, 0.016, 0.018), 0.35, 0.46),
     "anodized": ("gs5_clear_anodized", (0.31, 0.32, 0.34), 0.78, 0.36),
     "bracket": ("gs5_bracket_aluminium", (0.27, 0.28, 0.30), 0.74, 0.38),
     "skid": ("mount_black_anodized", (0.026, 0.027, 0.031), 0.58, 0.42),
-    "panel": ("panel_brushed_aluminium", (0.48, 0.49, 0.51), 0.88, 0.30),
+    "panel": ("panel_graphite_coated_aluminium", (0.115, 0.120, 0.130), 0.62, 0.40),
     "panel_trim": ("panel_graphite_trim", (0.055, 0.058, 0.066), 0.68, 0.34),
     "fastener_black": ("fastener_black_oxide", (0.026, 0.027, 0.031), 0.76, 0.34),
     "drive": ("drive_bronze_grey_casting", (0.115, 0.096, 0.082), 0.40, 0.48),
@@ -121,10 +126,10 @@ EXPLODE: dict[str, float] = {
 }
 
 NODE_CONTROLS: dict[str, tuple[str, str, bool]] = {
-    "gs5_shell": ("GS-5 G-Seat", "Shell - pan, reclined back, headrest, shoulder wings, harness slots, centre spine", True),
-    "gs5_mount": ("GS-5 G-Seat", "Mount - reclined rear brackets (4X O9), headrest pad, floor skid, pedestals, gussets", True),
-    "gs5_back_panels": ("GS-5 G-Seat", "Back pressure panels - 2 aluminium plates, raised bosses and fasteners", True),
-    "gs5_seat_panels": ("GS-5 G-Seat", "Seat pressure panels - 2 fluted aluminium plates and fasteners", True),
+    "gs5_shell": ("GS-5 G-Seat", "Bent sheet-aluminium seat - 3 mm back sheet, separate bolted headrest, folded pan, side bolsters with cut-out, 2-segment shoulder wings, harness trims, spine, bolts", True),
+    "gs5_mount": ("GS-5 G-Seat", "Mount - supplied slotted L-channel floor bracket, 2 formed front brackets, reclined rear brackets (4X O9), rear pad", True),
+    "gs5_back_panels": ("GS-5 G-Seat", "Back pressure plates - 2 flat 5 mm coated plates with circular puck knock-outs and screws", True),
+    "gs5_seat_panels": ("GS-5 G-Seat", "Seat pressure plates - 2 flat 5 mm coated plates with circular puck knock-outs and screws", True),
     "gs5_drive": ("GS-5 G-Seat", "Drive - 4 rear modules + 2 under-seat modules, fans, GS-5 badges, looms, connectors", True),
     "gbelt_housing": ("G-Belt", "Housing - 425 mm wedge hood, end caps, logo plate, rollers, screws, feet, cables", True),
     "gbelt_logo": ("G-Belt", "Wordmarks - raised G-BELT and SIMXPERIENCE lettering", True),
@@ -321,8 +326,9 @@ def _manifest() -> dict:
         preset(
             "stack-rear",
             "GS-5 + G-Belt - rear 3/4",
-            "Rear view of the stack: G-BELT logo face, 425 mm wedge housing, GS-5 rear brackets (345 x 270 mm hole "
-            "pattern), four drive modules with fans, under-seat modules, skid and gussets. Optional belt tails off.",
+            "Rear view of the stack: G-BELT logo face, 425 mm wedge housing, the bent sheet-aluminium GS-5 seat with its "
+            "rear brackets (345 x 270 mm hole pattern), four drive modules with fans, under-seat modules and the slotted "
+            "L-channel floor bracket. Optional belt tails off.",
             gs5_nodes | gbelt_body,
             "rear",
         ),
@@ -337,8 +343,9 @@ def _manifest() -> dict:
         preset(
             "gs5-front",
             "GS-5 only - front 3/4",
-            "GS-5 G-Seat alone: 654.5 mm across the shoulder wings, 1002 mm tall, 667 mm deep; wings, harness slots, "
-            "centre spine, four brushed-aluminium pressure panels and front pedestals.",
+            "GS-5 G-Seat alone: 654.5 mm across the bent shoulder wings, 1002 mm tall, 667 mm deep; Kirkey-style sheet-"
+            "aluminium seat with bolted headrest, harness slots, bolster cut-outs, four graphite pressure plates and "
+            "formed front brackets.",
             gs5_nodes,
             "front34",
         ),
@@ -346,15 +353,15 @@ def _manifest() -> dict:
             "gs5-rear",
             "GS-5 only - rear 3/4",
             "GS-5 rear: four actuator modules with fan grilles and GS-5 badges, rear mounting pad, reclined mounting "
-            "brackets with 4X O9 holes on 345 x 270 mm, floor skid and wedge gussets.",
+            "brackets with 4X O9 holes on 345 x 270 mm, and the supplied slotted L-channel floor bracket.",
             gs5_nodes,
             "rear",
         ),
         preset(
             "gs5-shell",
             "GS-5 shell only",
-            "Monocoque bucket shell alone: pan, reclined back, headrest, swept shoulder wings, harness pass-through "
-            "slots, centre spine and lower side tabs.",
+            "Monocoque-free sheet construction: 3 mm bent back sheet, separate headrest, overlay spine, two-segment bent "
+            "shoulder wings, bolted side bolsters with triangular cut-outs, folded pan and harness trims.",
             {"gs5_shell"},
             "front34",
         ),
@@ -362,7 +369,7 @@ def _manifest() -> dict:
             "gs5-drive",
             "GS-5 modules + looms",
             "Four rear drive modules (two with cooling fans), two under-seat modules, raised GS-5 badges and the four "
-            "rear cable looms with inline connectors, with shell, panels and mount hidden.",
+            "rear cable looms with inline connectors; panels and mount hidden.",
             {"gs5_shell", "gs5_drive"},
             "rear",
         ),
@@ -403,7 +410,7 @@ def _manifest() -> dict:
             "lead_html": (
                 "Open reference models of the <strong>SimXperience GS-5 G-Seat</strong> and "
                 "<strong>G-Belt</strong> dual-axis active seat-belt tensioner in Python/build123d, shown together "
-                "as they bolt up. The GS-5 is <strong>654.5 &times; 667 &times; 1002 mm</strong> (25.77 &times; 26.26 "
+                "as they bolt up. The GS-5 is a Kirkey-style bent sheet-aluminium seat: <strong>654.5 &times; 667 &times; 1002 mm</strong> (25.77 &times; 26.26 "
                 "&times; 39.45 in) with a <strong>345 &times; 270 mm</strong> 4X O9 mounting-hole pattern, four "
                 "pressure panels and six drive modules. The G-Belt is <strong>429 &times; 104.4 &times; 151.1 mm</strong> "
                 "(16.89 &times; 4.11 &times; 5.95 in) with a 425 mm recessed hole-plane width, 4X M6 side bracket holes and 2X M6 "
@@ -435,7 +442,7 @@ def _manifest() -> dict:
                 "headrest pitch (3.96 in), 54.9 mm belt-exit height, and 51.2 / 42.6 mm cable-exit datums are "
                 "SimXperience's published numbers. The 50.8 / 100.6 / 36.5 mm centreline-hole datums come from "
                 "SimXperience's G-Belt / GS-5 drill template. Shell contours, wing sweep, panel sizes, drive "
-                "modules, skid, logo plate, wordmark lettering, belt tails and cable tails are this repository's "
+                "modules, mount brackets, logo plate, wordmark lettering, belt tails and cable tails are this repository's "
                 "reconstruction &mdash; verify before cutting metal. Datums live in "
                 "<code>simxperience_gs5_gbelt.fit</code>; see <code>docs/PRODUCT_RESEARCH.md</code>."
             ),

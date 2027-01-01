@@ -37,17 +37,17 @@ def test_glb_contains_all_nodes_materials_and_geometry():
         node = nodes[name]
         mesh = meshes[node["mesh"]]
         assert len(mesh["primitives"]) >= 1, name
-    # multi-material layers
-    assert len(meshes[nodes["gs5_shell"]["mesh"]]["primitives"]) == 1  # composite only
-    assert len(meshes[nodes["gs5_mount"]["mesh"]]["primitives"]) >= 3
+    # multi-material and multi-part layers
+    assert len(meshes[nodes["gs5_shell"]["mesh"]]["primitives"]) >= 3  # sheet, rubber trim, black bolts
+    assert len(meshes[nodes["gs5_back_panels"]["mesh"]]["primitives"]) >= 2
     housing = meshes[nodes["gbelt_housing"]["mesh"]]
     assert len(housing["primitives"]) >= 5
     mats = {m["name"] for m in doc["materials"]}
     assert all(name.startswith("gs5gbelt_") for name in mats)
-    assert len(mats) >= 18
+    assert len(mats) >= 15
     for required in (
-        "gs5gbelt_gs5_black_composite",
-        "gs5gbelt_panel_brushed_aluminium",
+        "gs5gbelt_gs5_coated_sheet_aluminium",
+        "gs5gbelt_panel_graphite_coated_aluminium",
         "gs5gbelt_gbelt_satin_black",
         "gs5gbelt_logo_brushed_silver",
         "gs5gbelt_harness_red_webbing",
@@ -71,10 +71,10 @@ def test_glb_material_colours_are_plausible():
     mats = {m["name"]: m["pbrMetallicRoughness"] for m in doc["materials"]}
     red = mats["gs5gbelt_harness_red_webbing"]["baseColorFactor"]
     assert red[0] > 0.4 and red[0] > 4 * red[1] and red[0] > 4 * red[2]
-    comp = mats["gs5gbelt_gs5_black_composite"]["baseColorFactor"]
+    comp = mats["gs5gbelt_gs5_coated_sheet_aluminium"]["baseColorFactor"]
     assert max(comp[:3]) < 0.05
-    panel = mats["gs5gbelt_panel_brushed_aluminium"]
-    assert panel["metallicFactor"] > 0.8 and sum(panel["baseColorFactor"][:3]) > 1.3
+    panel = mats["gs5gbelt_panel_graphite_coated_aluminium"]
+    assert panel["metallicFactor"] > 0.4 and 0.25 < sum(panel["baseColorFactor"][:3]) < 0.8
     logo = mats["gs5gbelt_logo_brushed_silver"]
     assert logo["metallicFactor"] > 0.8
     for name, pbr in mats.items():

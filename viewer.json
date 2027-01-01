@@ -9,7 +9,7 @@
     ],
     "kicker": "SIMXPERIENCE / GS-5 G-SEAT + G-BELT",
     "heading_html": "SimXperience <span>GS-5 + G-Belt</span>",
-    "lead_html": "Open reference models of the <strong>SimXperience GS-5 G-Seat</strong> and <strong>G-Belt</strong> dual-axis active seat-belt tensioner in Python/build123d, shown together as they bolt up. The GS-5 is <strong>654.5 &times; 667 &times; 1002 mm</strong> (25.77 &times; 26.26 &times; 39.45 in) with a <strong>345 &times; 270 mm</strong> 4X O9 mounting-hole pattern, four pressure panels and six drive modules. The G-Belt is <strong>429 &times; 104.4 &times; 151.1 mm</strong> (16.89 &times; 4.11 &times; 5.95 in) with a 425 mm recessed hole-plane width, 4X M6 side bracket holes and 2X M6 headrest holes on a 100.6 mm pitch. All 35 dimension callouts across the two sheets and the drill template are registered and checked in <code>simxperience_gs5_gbelt.callouts</code>. G-Belt mounts on the GS-5's middle and lowest centreline holes behind the headrest &mdash; a planning reference, <strong>not for fabrication</strong>.",
+    "lead_html": "Open reference models of the <strong>SimXperience GS-5 G-Seat</strong> and <strong>G-Belt</strong> dual-axis active seat-belt tensioner in Python/build123d, shown together as they bolt up. The GS-5 is a Kirkey-style bent sheet-aluminium seat: <strong>654.5 &times; 667 &times; 1002 mm</strong> (25.77 &times; 26.26 &times; 39.45 in) with a <strong>345 &times; 270 mm</strong> 4X O9 mounting-hole pattern, four pressure panels and six drive modules. The G-Belt is <strong>429 &times; 104.4 &times; 151.1 mm</strong> (16.89 &times; 4.11 &times; 5.95 in) with a 425 mm recessed hole-plane width, 4X M6 side bracket holes and 2X M6 headrest holes on a 100.6 mm pitch. All 35 dimension callouts across the two sheets and the drill template are registered and checked in <code>simxperience_gs5_gbelt.callouts</code>. G-Belt mounts on the GS-5's middle and lowest centreline holes behind the headrest &mdash; a planning reference, <strong>not for fabrication</strong>.",
     "specs": [
       {
         "label": "GS-5 envelope",
@@ -35,7 +35,7 @@
       "Try Explode"
     ],
     "mark_html": "FortneyMFG <span class=\"sep\">/</span> SimXperience GS-5 + G-Belt",
-    "note_html": "<strong>Unofficial community reference</strong> &mdash; not affiliated with, sponsored by or endorsed by SimXperience. The GS-5 654.5 &times; 667 &times; 1002 mm envelope, 480.2 / 420.8 mm shell widths, 345 &times; 270 mm 4X O9 hole pattern, 355.6 &times; 252.4 mm secondary pattern, 82.9 / 458.4 mm bracket datums, 71.5 / 151.8 mm base heights, and the G-Belt 429 &times; 104.4 &times; 151.1 mm envelope, 425 mm recessed hole-plane width / 2 mm recess, 39.2 mm side-hole offset, 111.8 mm side-hole pitch, 16.6 mm lower side-hole height, 18.4 mm lower headrest-hole height, 100.6 mm headrest pitch (3.96 in), 54.9 mm belt-exit height, and 51.2 / 42.6 mm cable-exit datums are SimXperience's published numbers. The 50.8 / 100.6 / 36.5 mm centreline-hole datums come from SimXperience's G-Belt / GS-5 drill template. Shell contours, wing sweep, panel sizes, drive modules, skid, logo plate, wordmark lettering, belt tails and cable tails are this repository's reconstruction &mdash; verify before cutting metal. Datums live in <code>simxperience_gs5_gbelt.fit</code>; see <code>docs/PRODUCT_RESEARCH.md</code>.",
+    "note_html": "<strong>Unofficial community reference</strong> &mdash; not affiliated with, sponsored by or endorsed by SimXperience. The GS-5 654.5 &times; 667 &times; 1002 mm envelope, 480.2 / 420.8 mm shell widths, 345 &times; 270 mm 4X O9 hole pattern, 355.6 &times; 252.4 mm secondary pattern, 82.9 / 458.4 mm bracket datums, 71.5 / 151.8 mm base heights, and the G-Belt 429 &times; 104.4 &times; 151.1 mm envelope, 425 mm recessed hole-plane width / 2 mm recess, 39.2 mm side-hole offset, 111.8 mm side-hole pitch, 16.6 mm lower side-hole height, 18.4 mm lower headrest-hole height, 100.6 mm headrest pitch (3.96 in), 54.9 mm belt-exit height, and 51.2 / 42.6 mm cable-exit datums are SimXperience's published numbers. The 50.8 / 100.6 / 36.5 mm centreline-hole datums come from SimXperience's G-Belt / GS-5 drill template. Shell contours, wing sweep, panel sizes, drive modules, mount brackets, logo plate, wordmark lettering, belt tails and cable tails are this repository's reconstruction &mdash; verify before cutting metal. Datums live in <code>simxperience_gs5_gbelt.fit</code>; see <code>docs/PRODUCT_RESEARCH.md</code>.",
     "count_noun": "bodies visible",
     "stage_badge": "GS-5 G-Seat + G-Belt / build123d / open reference"
   },
@@ -43,28 +43,28 @@
     {
       "id": "show_gs5_shell",
       "type": "checkbox",
-      "label": "Shell - pan, reclined back, headrest, shoulder wings, harness slots, centre spine",
+      "label": "Bent sheet-aluminium seat - 3 mm back sheet, separate bolted headrest, folded pan, side bolsters with cut-out, 2-segment shoulder wings, harness trims, spine, bolts",
       "section": "GS-5 G-Seat",
       "default": true
     },
     {
       "id": "show_gs5_mount",
       "type": "checkbox",
-      "label": "Mount - reclined rear brackets (4X O9), headrest pad, floor skid, pedestals, gussets",
+      "label": "Mount - supplied slotted L-channel floor bracket, 2 formed front brackets, reclined rear brackets (4X O9), rear pad",
       "section": "GS-5 G-Seat",
       "default": true
     },
     {
       "id": "show_gs5_back_panels",
       "type": "checkbox",
-      "label": "Back pressure panels - 2 aluminium plates, raised bosses and fasteners",
+      "label": "Back pressure plates - 2 flat 5 mm coated plates with circular puck knock-outs and screws",
       "section": "GS-5 G-Seat",
       "default": true
     },
     {
       "id": "show_gs5_seat_panels",
       "type": "checkbox",
-      "label": "Seat pressure panels - 2 fluted aluminium plates and fasteners",
+      "label": "Seat pressure plates - 2 flat 5 mm coated plates with circular puck knock-outs and screws",
       "section": "GS-5 G-Seat",
       "default": true
     },
@@ -191,7 +191,7 @@
     {
       "id": "stack-rear",
       "label": "GS-5 + G-Belt - rear 3/4",
-      "description": "Rear view of the stack: G-BELT logo face, 425 mm wedge housing, GS-5 rear brackets (345 x 270 mm hole pattern), four drive modules with fans, under-seat modules, skid and gussets. Optional belt tails off.",
+      "description": "Rear view of the stack: G-BELT logo face, 425 mm wedge housing, the bent sheet-aluminium GS-5 seat with its rear brackets (345 x 270 mm hole pattern), four drive modules with fans, under-seat modules and the slotted L-channel floor bracket. Optional belt tails off.",
       "view": "rear",
       "controls": {
         "show_gs5_shell": true,
@@ -223,7 +223,7 @@
     {
       "id": "gs5-front",
       "label": "GS-5 only - front 3/4",
-      "description": "GS-5 G-Seat alone: 654.5 mm across the shoulder wings, 1002 mm tall, 667 mm deep; wings, harness slots, centre spine, four brushed-aluminium pressure panels and front pedestals.",
+      "description": "GS-5 G-Seat alone: 654.5 mm across the bent shoulder wings, 1002 mm tall, 667 mm deep; Kirkey-style sheet-aluminium seat with bolted headrest, harness slots, bolster cut-outs, four graphite pressure plates and formed front brackets.",
       "view": "front34",
       "controls": {
         "show_gs5_shell": true,
@@ -239,7 +239,7 @@
     {
       "id": "gs5-rear",
       "label": "GS-5 only - rear 3/4",
-      "description": "GS-5 rear: four actuator modules with fan grilles and GS-5 badges, rear mounting pad, reclined mounting brackets with 4X O9 holes on 345 x 270 mm, floor skid and wedge gussets.",
+      "description": "GS-5 rear: four actuator modules with fan grilles and GS-5 badges, rear mounting pad, reclined mounting brackets with 4X O9 holes on 345 x 270 mm, and the supplied slotted L-channel floor bracket.",
       "view": "rear",
       "controls": {
         "show_gs5_shell": true,
@@ -255,7 +255,7 @@
     {
       "id": "gs5-shell",
       "label": "GS-5 shell only",
-      "description": "Monocoque bucket shell alone: pan, reclined back, headrest, swept shoulder wings, harness pass-through slots, centre spine and lower side tabs.",
+      "description": "Monocoque-free sheet construction: 3 mm bent back sheet, separate headrest, overlay spine, two-segment bent shoulder wings, bolted side bolsters with triangular cut-outs, folded pan and harness trims.",
       "view": "front34",
       "controls": {
         "show_gs5_shell": true,
@@ -271,7 +271,7 @@
     {
       "id": "gs5-drive",
       "label": "GS-5 modules + looms",
-      "description": "Four rear drive modules (two with cooling fans), two under-seat modules, raised GS-5 badges and the four rear cable looms with inline connectors, with shell, panels and mount hidden.",
+      "description": "Four rear drive modules (two with cooling fans), two under-seat modules, raised GS-5 badges and the four rear cable looms with inline connectors; panels and mount hidden.",
       "view": "rear",
       "controls": {
         "show_gs5_shell": true,

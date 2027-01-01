@@ -16,6 +16,7 @@ from OCP.gp import gp_Pnt
 from OCP.TopAbs import TopAbs_IN, TopAbs_ON, TopAbs_OUT
 
 from . import body as B
+from . import gs5_body as G5
 from .callouts import callout_register
 from .geom import Frame
 from .model import build_instances
@@ -125,8 +126,9 @@ def envelopes(spec: Gs5Spec = GS5, gbelt: GBeltSpec = GBELT) -> dict:
     dev_z0, dev_z1 = oz - hh, oz + hh
     model = {
         "gs5_overall": _box(-spec.width_max_mm / 2.0, spec.width_max_mm / 2.0, 0.0, spec.depth_mm, 0.0, spec.height_mm),
-        "gs5_shell": _box(-spec.width_max_mm / 2.0, spec.width_max_mm / 2.0, 0.0, 606.3, 94.0, spec.height_mm),
-        "gs5_skid": _box(-spec.skid_width_mm / 2.0, spec.skid_width_mm / 2.0, spec.skid_front_y_mm, spec.skid_rear_y_mm, 0.0, spec.skid_thickness_mm),
+        "gs5_shell": _box(-spec.width_max_mm / 2.0, spec.width_max_mm / 2.0, 0.0, 600.0, 95.0, spec.height_mm),
+        "gs5_floor_bracket": _box(-spec.floor_bracket_half_width_mm - 2.0, spec.floor_bracket_half_width_mm + 2.0, spec.floor_bracket_front_y_mm, spec.floor_bracket_rear_y_mm, 0.0, spec.floor_bracket_top_z_mm),
+        "gs5_front_bracket": _box(spec.front_bracket_x_mm - 60.0, spec.front_bracket_x_mm + 60.0, 88.0, 198.0, 3.5, spec.front_bracket_top_z_mm),
         "gs5_rear_brackets": _box(
             -spec.bracket_plate_outer_x_mm,
             spec.bracket_plate_outer_x_mm,
@@ -136,11 +138,11 @@ def envelopes(spec: Gs5Spec = GS5, gbelt: GBeltSpec = GBELT) -> dict:
             spec.rear_bracket_top_z_mm,
         ),
         "gs5_back_panel": _box(-184.0, -34.0, 354.2, 512.8, 313.2, 737.8),
-        "gs5_seat_panel": _box(16.0, 166.0, spec.seat_panel_front_y_mm, spec.seat_panel_front_y_mm + spec.seat_panel_length_mm, 311.0, 316.0),
+        "gs5_seat_panel": _box(16.0, 166.0, spec.seat_panel_front_y_mm, spec.seat_panel_front_y_mm + spec.seat_panel_length_mm, spec.seat_panel_top_z_mm - spec.seat_panel_thickness_mm, spec.seat_panel_top_z_mm),
         "gs5_gbelt_mount_pad": _box(
             -spec.rear_mount_pad_width_mm / 2.0,
             spec.rear_mount_pad_width_mm / 2.0,
-            spec.gbelt_mount_plane_y_mm - 16.0,
+            spec.gbelt_mount_plane_y_mm - 28.0,
             spec.gbelt_mount_plane_y_mm,
             733.0,
             950.0,
@@ -199,7 +201,15 @@ def _datums(spec: Gs5Spec, gbelt: GBeltSpec) -> dict:
             "bracket_inner_inset_from_rear_shell_mm": round(spec.rear_shell_width_mm / 2.0 - spec.bracket_plate_inner_x_mm, 3),
             "bracket_inner_x_mm": round(spec.bracket_plate_inner_x_mm, 3),
             "bracket_outer_x_mm": round(spec.bracket_plate_outer_x_mm, 3),
-            "base_crossmember_z_mm": [spec.base_beam_bottom_z_mm, spec.base_beam_top_z_mm],
+            "sheet_construction": {
+                "material": "5052 sheet aluminium, black coated",
+                "modelled_sheet_thickness_mm": spec.seat_sheet_thickness_mm,
+                "pan_front_lower_z_mm": spec.pan_front_lower_z_mm,
+                "floor_bracket_top_z_mm": spec.floor_bracket_top_z_mm,
+                "pan_top_z_mm": spec.pan_top_z_mm,
+                "pan_bottom_z_mm": spec.pan_bottom_z_mm,
+                "floor_bracket_y_range_mm": [spec.floor_bracket_front_y_mm, spec.floor_bracket_rear_y_mm],
+            },
             "panel_sizes_mm": {
                 "back": [spec.back_panel_width_mm, spec.back_panel_length_mm, spec.back_panel_thickness_mm],
                 "seat": [spec.seat_panel_width_mm, spec.seat_panel_length_mm, spec.seat_panel_thickness_mm],
@@ -332,17 +342,28 @@ def check_gs5_gbelt(
         )
     )
 
-    # --- GS-5 shell widths ---------------------------------------------------------------
-    shell_inst = next(i for i in gs5_insts if i.part_key == "gs5-shell")
-    sb = shell_inst.body.bounding_box()
-    shell_w = sb.max.X - sb.min.X
-    ok = abs(shell_w - spec.width_max_mm) < 0.05 and abs(sb.max.Z - spec.height_mm) < 0.05 and abs(sb.min.Y) < 0.05
+    # --- GS-5 bent-sheet shell: 420.8 back sheet, wings to 654.5, headrest 1002 ---------
+    shell_group = [i for i in gs5_insts if i.group == "gs5_shell"]
+    shell_mins, shell_maxs = _bounds(shell_group)
+    back_inst = next(i for i in gs5_insts if i.part_key == "gs5-back-shell")
+    bb_back = back_inst.body.bounding_box()
+    back_w = bb_back.max.X - bb_back.min.X
+    head_inst = next(i for i in gs5_insts if i.part_key == "gs5-headrest")
+    hb_head = head_inst.body.bounding_box()
+    shell_w = shell_maxs[0] - shell_mins[0]
+    ok = (
+        abs(back_w - spec.rear_shell_width_mm) < 0.05
+        and abs(shell_w - spec.width_max_mm) < 0.05
+        and abs(hb_head.max.Z - spec.height_mm) < 0.05
+        and abs(shell_mins[2] - 96.5) < 0.2
+    )
     checks.append(
         FitCheck(
-            "gs5_shell_654.5_wide_1002_tall",
-            ok and spec.lower_shell_width_mm == 480.2 and spec.rear_shell_width_mm == 420.8,
-            f"Shell bbox {shell_w:.2f} x {sb.max.Y - sb.min.Y:.2f} x {sb.max.Z - sb.min.Z:.2f} mm; "
-            f"spec datums 654.5 across wings, 480.2 lower shell, 420.8 rear shell.",
+            "gs5_sheet_shell_420.8_back_654.5_wings_1002",
+            ok,
+            f"Thin bent-sheet seat: back shell {back_w:.2f} mm wide (420.8), wings span {shell_w:.2f} mm (654.5), "
+            f"headrest top Z = {hb_head.max.Z:.2f} mm (1002), shell underside Z = {shell_mins[2]:.1f} mm; "
+            f"{len(shell_group)} sheet/bolt bodies, {spec.seat_sheet_thickness_mm:.0f} mm sheet.",
         )
     )
 
@@ -434,29 +455,39 @@ def check_gs5_gbelt(
         )
     )
 
-    # --- GS-5 base crossmember / pedestal height callouts 71.5 and 151.8 ---------------
-    beam_inst = next(i for i in gs5_insts if i.part_key == "gs5-base-beam")
-    beam_bb = beam_inst.body.bounding_box()
-    pedestals = [i.body.bounding_box() for i in gs5_insts if i.part_key == "gs5-pedestal"]
-    ped_tops = [b.max.Z for b in pedestals]
+    # --- GS-5 mounting bracket top Z 71.5 and seat pan front lip Z 151.8 ----------------
+    floor_inst = next(i for i in gs5_insts if i.part_key == "gs5-floor-bracket")
+    fb = floor_inst.body.bounding_box()
+    front_br = [i.body.bounding_box() for i in gs5_insts if i.part_key == "gs5-front-bracket"]
+    pan_inst = next(i for i in gs5_insts if i.part_key == "gs5-seat-pan")
+    pan_body = pan_inst.body
+    pan_bb = pan_body.bounding_box()
+    pan_ok = (
+        _open(pan_body, (0.0, 1.0, 150.0))
+        and _solid(pan_body, (0.0, 1.0, 153.5))
+        and abs(pan_bb.min.Y) < 0.02
+        and abs(pan_bb.min.Z - (spec.pan_bottom_z_mm + 1.5)) < 0.3
+    )
     ok = (
-        abs(beam_bb.min.Z - 71.5) < 0.02
-        and abs(beam_bb.max.Z - 151.8) < 0.02
-        and all(abs(z - 71.5) < 0.02 for z in ped_tops)
-        and len(pedestals) == 2
+        abs(fb.min.Z) < 0.02
+        and abs(fb.max.Z - 71.5) < 0.02
+        and abs(fb.max.Y - 544.0) < 0.05
+        and len(front_br) == 2
+        and all(abs(b.max.Z - 71.5) < 0.02 for b in front_br)
+        and pan_ok
     )
     checks.append(
         FitCheck(
-            "gs5_base_crossmember_71.5_to_151.8",
+            "gs5_brackets_71.5_and_pan_nose_151.8",
             ok,
-            f"Front base crossmember spans Z = {beam_bb.min.Z:.2f} .. {beam_bb.max.Z:.2f} mm; two pedestal pods top out at "
-            f"Z = {', '.join(f'{z:.2f}' for z in ped_tops)} mm (drawing callouts 71.5 [2.81] and 151.8 [5.98]).",
+            f"Supplied floor bracket Y {fb.min.Y:.0f}..{fb.max.Y:.0f} mm, walls to Z {fb.max.Z:.2f} mm; both front brackets top out at "
+            f"Z {front_br[0].max.Z:.2f} mm; seat pan leading lower edge at Y = {pan_bb.min.Y:.1f} mm, Z 151.8 mm.",
         )
     )
 
     # --- GS-5 centreline G-Belt / headrest holes ----------------------------------------
-    pad = B.build_gs5_mount_pad(spec)
-    y_pad_mid = spec.gbelt_mount_plane_y_mm - 8.0
+    pad = G5.build_gs5_mount_pad(spec)
+    y_pad_mid = spec.gbelt_mount_plane_y_mm - 14.0
     pad_ok = True
     for z in spec.gbelt_mount_hole_z_mm:
         # O8 clearance hole per template: open at radius 0 and 3.5, solid at 5.0 and 6.0
@@ -732,10 +763,10 @@ def check_gs5_gbelt(
 
     # --- unique-part / BOM bookkeeping --------------------------------------------------
     unique = {i.part_key for i in insts}
-    ok = len(unique) == 37 and len(insts) == 105 and len(gs5_insts) == 64 and len(gbelt_insts) == 41
+    ok = len(unique) == 42 and len(insts) == 131 and len(gs5_insts) == 90 and len(gbelt_insts) == 41
     checks.append(
         FitCheck(
-            "assembly_counts_105_instances_37_parts",
+            "assembly_counts_131_instances_42_parts",
             ok,
             f"Combined assembly with optional belt tails: {len(gs5_insts)} GS-5 bodies + {len(gbelt_insts)} G-Belt bodies = "
             f"{len(insts)} instances, {len(unique)} unique parts.",

@@ -2,13 +2,13 @@
   "case": "simxperience-gs5-gbelt",
   "checks": [
     {
-      "detail": "GS-5 bbox (-327.25, -0.00, 0.00) .. (327.25, 667.00, 1002.00), size (654.50, 667.00, 1002.00) mm; expected 654.5 x 667.0 x 1002.0 mm.",
+      "detail": "GS-5 bbox (-327.26, -0.00, 0.00) .. (327.26, 666.97, 1002.00), size (654.53, 666.97, 1002.00) mm; expected 654.5 x 667.0 x 1002.0 mm.",
       "name": "gs5_published_envelope_654.5x667x1002",
       "ok": true
     },
     {
-      "detail": "Shell bbox 654.50 x 606.25 x 908.00 mm; spec datums 654.5 across wings, 480.2 lower shell, 420.8 rear shell.",
-      "name": "gs5_shell_654.5_wide_1002_tall",
+      "detail": "Thin bent-sheet seat: back shell 420.80 mm wide (420.8), wings span 654.53 mm (654.5), headrest top Z = 1002.00 mm (1002), shell underside Z = 96.5 mm; 36 sheet/bolt bodies, 3 mm sheet.",
+      "name": "gs5_sheet_shell_420.8_back_654.5_wings_1002",
       "ok": true
     },
     {
@@ -32,8 +32,8 @@
       "ok": true
     },
     {
-      "detail": "Front base crossmember spans Z = 71.50 .. 151.80 mm; two pedestal pods top out at Z = 71.50, 71.50 mm (drawing callouts 71.5 [2.81] and 151.8 [5.98]).",
-      "name": "gs5_base_crossmember_71.5_to_151.8",
+      "detail": "Supplied floor bracket Y 85..544 mm, walls to Z 71.50 mm; both front brackets top out at Z 71.50 mm; seat pan leading lower edge at Y = -0.0 mm, Z 151.8 mm.",
+      "name": "gs5_brackets_71.5_and_pan_nose_151.8",
       "ok": true
     },
     {
@@ -92,13 +92,13 @@
       "ok": true
     },
     {
-      "detail": "G-Belt headrest holes [[0.0, 608.0, 767.8], [0.0, 608.0, 868.4]] align with the GS-5 middle + lowest holes; combined overall (-327.25, -0.00, 0.00) .. (327.25, 712.40, 1002.00) mm (712.4 mm deep).",
+      "detail": "G-Belt headrest holes [[0.0, 608.0, 767.8], [0.0, 608.0, 868.4]] align with the GS-5 middle + lowest holes; combined overall (-327.26, -0.00, 0.00) .. (327.26, 712.40, 1002.00) mm (712.4 mm deep).",
       "name": "combined_gbelt_on_gs5_alignment_and_overall",
       "ok": true
     },
     {
-      "detail": "Combined assembly with optional belt tails: 64 GS-5 bodies + 41 G-Belt bodies = 105 instances, 37 unique parts.",
-      "name": "assembly_counts_105_instances_37_parts",
+      "detail": "Combined assembly with optional belt tails: 90 GS-5 bodies + 41 G-Belt bodies = 131 instances, 42 unique parts.",
+      "name": "assembly_counts_131_instances_42_parts",
       "ok": true
     },
     {
@@ -309,7 +309,7 @@
           "metric_mm": 151.8,
           "modelled_mm": 151.8,
           "ok": true,
-          "role": "front view: floor to top of base crossmember",
+          "role": "front view: floor to seat pan leading lower edge",
           "tolerance_mm": 0.05
         },
         {
@@ -320,7 +320,7 @@
           "metric_mm": 71.5,
           "modelled_mm": 71.5,
           "ok": true,
-          "role": "front view: floor to bottom of base crossmember / pedestal top",
+          "role": "front view: floor to top of supplied floor bracket / front brackets",
           "tolerance_mm": 0.05
         },
         {
@@ -923,7 +923,7 @@
             "metric_mm": 151.8,
             "modelled_mm": 151.8,
             "ok": true,
-            "role": "front view: floor to top of base crossmember",
+            "role": "front view: floor to seat pan leading lower edge",
             "tolerance_mm": 0.05
           },
           {
@@ -934,7 +934,7 @@
             "metric_mm": 71.5,
             "modelled_mm": 71.5,
             "ok": true,
-            "role": "front view: floor to bottom of base crossmember / pedestal top",
+            "role": "front view: floor to top of supplied floor bracket / front brackets",
             "tolerance_mm": 0.05
           }
         ]
@@ -1060,10 +1060,6 @@
       "update_rate_hz": 2000
     },
     "gs5": {
-      "base_crossmember_z_mm": [
-        71.5,
-        151.8
-      ],
       "bracket_bottom_z_mm": 258.7,
       "bracket_inner_inset_from_rear_shell_mm": 48.3,
       "bracket_inner_x_mm": 162.1,
@@ -1193,6 +1189,18 @@
           252.4
         ]
       },
+      "sheet_construction": {
+        "floor_bracket_top_z_mm": 71.5,
+        "floor_bracket_y_range_mm": [
+          85.0,
+          544.0
+        ],
+        "material": "5052 sheet aluminium, black coated",
+        "modelled_sheet_thickness_mm": 3.0,
+        "pan_bottom_z_mm": 95.0,
+        "pan_front_lower_z_mm": 151.8,
+        "pan_top_z_mm": 274.0
+      },
       "shipping_weight_lb": 85.0,
       "update_rate_hz": 4000
     }
@@ -1201,12 +1209,12 @@
     "actual_bounds": {
       "combined": {
         "max": [
-          327.25,
+          327.264,
           712.4,
           1002.0
         ],
         "min": [
-          -327.25,
+          -327.264,
           -0.0,
           0.0
         ]
@@ -1237,12 +1245,12 @@
       },
       "gs5": {
         "max": [
-          327.25,
-          667.0,
+          327.264,
+          666.965,
           1002.0
         ],
         "min": [
-          -327.25,
+          -327.264,
           -0.0,
           0.0
         ]
@@ -1400,6 +1408,30 @@
         919.2
       ]
     ],
+    "gs5_floor_bracket": {
+      "max": [
+        152.0,
+        544.0,
+        71.5
+      ],
+      "min": [
+        -152.0,
+        85.0,
+        0.0
+      ]
+    },
+    "gs5_front_bracket": {
+      "max": [
+        237.0,
+        198.0,
+        71.5
+      ],
+      "min": [
+        117.0,
+        88.0,
+        3.5
+      ]
+    },
     "gs5_gbelt_mount_pad": {
       "max": [
         48.0,
@@ -1408,7 +1440,7 @@
       ],
       "min": [
         -48.0,
-        592.0,
+        580.0,
         733.0
       ]
     },
@@ -1462,12 +1494,12 @@
       "max": [
         166.0,
         355.0,
-        316.0
+        282.0
       ],
       "min": [
         16.0,
         35.0,
-        311.0
+        277.0
       ]
     },
     "gs5_secondary_holes_world": {
@@ -1495,25 +1527,13 @@
     "gs5_shell": {
       "max": [
         327.25,
-        606.3,
+        600.0,
         1002.0
       ],
       "min": [
         -327.25,
         0.0,
-        94.0
-      ]
-    },
-    "gs5_skid": {
-      "max": [
-        195.0,
-        667.0,
-        10.0
-      ],
-      "min": [
-        -195.0,
-        52.0,
-        0.0
+        95.0
       ]
     }
   },

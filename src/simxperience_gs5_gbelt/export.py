@@ -11,7 +11,7 @@ Writes under ``exports/``:
 * ``gbelt.step``               - G-Belt device alone (optional belt tails omitted)
 * ``gbelt-with-belts.step``    - G-Belt with the optional red belt tails
 * ``gs5-gbelt-stack.step``     - GS-5 + G-Belt bolted together, tails omitted
-* ``parts/<part-key>.step``    - one STEP per unique part key (37 files)
+* ``parts/<part-key>.step``    - one STEP per unique part key (42 files)
 * ``bom.json``                 - combined stack BOM as shipped (no harness)
 * ``bom-with-belts.json``      - combined stack BOM with optional belt tails
 * ``bom-gs5.json``             - GS-5 BOM
@@ -55,7 +55,9 @@ def main() -> int:
     PARTS.mkdir(parents=True, exist_ok=True)
     FIT.mkdir(parents=True, exist_ok=True)
 
-    # --- one STEP per unique part (37 parts, including the optional belt tails) --------
+    # --- one STEP per unique part (42 parts, including the optional belt tails) --------
+    for stale in PARTS.glob("*.step"):
+        stale.unlink()
     part_metrics: dict[str, dict] = {}
     for key, part in sorted(build_unique_parts(GS5, GBELT, include_belts=True).items()):
         export_step(part, PARTS / f"{key}.step")
@@ -116,6 +118,10 @@ def main() -> int:
             "planning": {
                 "gs5_alone_mm": [654.5, 667.0, 1002.0],
                 "stack_as_shipped_mm": [654.5, 712.4, 1002.0],
+                "gs5_floor_bracket_y_range_mm": [GS5.floor_bracket_front_y_mm, GS5.floor_bracket_rear_y_mm],
+                "gs5_floor_bracket_top_z_mm": GS5.floor_bracket_top_z_mm,
+                "gs5_pan_front_lower_z_mm": GS5.pan_front_lower_z_mm,
+                "gs5_sheet_thickness_mm": GS5.seat_sheet_thickness_mm,
                 "gbelt_device_local_mm": [429.0, 104.4, 151.1],
                 "gbelt_belt_tail_hang_below_device_local_mm": round(38.0 + GBELT.belt_tail_length_mm - GBELT.height_mm / 2.0, 2),
                 "gbelt_cable_tail_lowest_local_z_mm": round(assembly_metrics["gbelt"]["min_mm"][2], 2),
@@ -123,7 +129,8 @@ def main() -> int:
                 "belt_tail_lowest_world_z_mm": round(GS5.combined_offset_mm[2] - 38.0 - GBELT.belt_tail_length_mm, 1),
             },
             "notes": [
-                "GS-5 envelope 654.5 x 667 x 1002 mm follows SX-GS5-ASM.A sheet 6/6; depth includes the supplied floor-bracket tip.",
+                "GS-5 envelope 654.5 x 667 x 1002 mm follows SX-GS5-ASM.A sheet 6/6. The seat is a Kirkey-style bent sheet-aluminium shell (modelled 3 mm 5052 panels, bolted). Its floor bracket spans only Y 85..544 mm; the 667 mm overall depth comes from the upper rear drive modules / fan guards.",
+                "GS-5 L-channel floor bracket: bottom at Z 0, upright walls top out at Z 71.5 mm (callout 71.5 [2.81]) with three 203 mm slots per wall; seat pan leading lower edge at Y = 0, Z 151.8 mm (callout 151.8 [5.98]).",
                 "G-Belt device envelope 429 x 104.4 x 151.1 mm follows SX-SBT ASM.F sheet 9/10; optional belt and cable tails are excluded.",
                 "The 345 x 270 mm 4X O9 hole pattern and 355.6 x 252.4 mm secondary pattern lie in the 20 deg reclined rear bracket plane; use gs5_mount_holes_world / gs5_secondary_holes_world for world coordinates.",
                 "G-Belt sits 608.0 mm rearward of the GS-5 front lip and 712.4 mm overall when stacked; its 100.6 mm headrest-hole pair (lower hole 18.4 mm above the G-Belt housing bottom, so the local origin is at Z 821.9 mm) shares the GS-5 middle and lowest centreline holes.",

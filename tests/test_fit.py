@@ -7,12 +7,12 @@ from simxperience_gs5_gbelt.params import GBELT, GS5
 
 EXPECTED_CHECKS = {
     "gs5_published_envelope_654.5x667x1002",
-    "gs5_shell_654.5_wide_1002_tall",
+    "gs5_sheet_shell_420.8_back_654.5_wings_1002",
     "gs5_rear_420.8_and_48.3_inset",
     "gs5_mounting_holes_4x9_345x270",
     "gs5_secondary_holes_355.6x252.4",
     "gs5_bracket_458.4_long_top_at_717.1",
-    "gs5_base_crossmember_71.5_to_151.8",
+    "gs5_brackets_71.5_and_pan_nose_151.8",
     "gs5_centreline_holes_50.8_100.6_36.5",
     "gs5_four_pressure_panels",
     "gs5_drive_modules_and_cables",
@@ -25,7 +25,7 @@ EXPECTED_CHECKS = {
     "gbelt_cable_exits_51.2_wide_42.6_from_face",
     "gbelt_logo_depth_stackup_to_104.4",
     "combined_gbelt_on_gs5_alignment_and_overall",
-    "assembly_counts_105_instances_37_parts",
+    "assembly_counts_131_instances_42_parts",
     "drawing_callout_register_35_of_35",
     "published_product_specs_recorded",
 }
@@ -67,8 +67,11 @@ def test_envelopes_are_exact_published_boxes():
     assert env["gbelt_device_local"] == {"min": [-214.5, 0.0, -75.55], "max": [214.5, 104.4, 75.55]}
     assert env["gbelt_device_combined"] == {"min": [-214.5, 608.0, 746.35], "max": [214.5, 712.4, 897.45]}
     assert env["combined_overall"] == {"min": [-327.25, 0.0, 0.0], "max": [327.25, 712.4, 1002.0]}
-    assert env["gs5_skid"] == {"min": [-195.0, 52.0, 0.0], "max": [195.0, 667.0, 10.0]}
-    assert env["gs5_gbelt_mount_pad"] == {"min": [-48.0, 592.0, 733.0], "max": [48.0, 608.0, 950.0]}
+    assert env["gs5_floor_bracket"] == {"min": [-152.0, 85.0, 0.0], "max": [152.0, 544.0, 71.5]}
+    assert env["gs5_front_bracket"] == {"min": [117.0, 88.0, 3.5], "max": [237.0, 198.0, 71.5]}
+    assert env["gs5_gbelt_mount_pad"] == {"min": [-48.0, 580.0, 733.0], "max": [48.0, 608.0, 950.0]}
+    assert env["gs5_seat_panel"] == {"min": [16.0, 35.0, 277.0], "max": [166.0, 355.0, 282.0]}
+    assert env["gs5_back_panel"] == {"min": [-184.0, 354.2, 313.2], "max": [-34.0, 512.8, 737.8]}
     assert env["gbelt_tails_local"] == {"min": [-136.0, 42.6, -328.0], "max": [136.0, 104.4, -38.0]}
     assert env["gbelt_tails_combined"] == {"min": [-136.0, 650.6, 493.9], "max": [136.0, 712.4, 783.9]}
     assert env["gbelt_mount_offset_mm"] == [0.0, 608.0, 821.9]
@@ -96,7 +99,15 @@ def test_datums_record_every_published_and_reconstructed_figure(fit_report):
     assert gs5["plate_width_mm"] == [67.9, 67.9]
     assert gs5["bracket_inner_inset_from_rear_shell_mm"] == 48.3
     assert gs5["bracket_inner_x_mm"] == 162.1 and gs5["bracket_outer_x_mm"] == 230.0
-    assert gs5["base_crossmember_z_mm"] == [71.5, 151.8]
+    assert gs5["sheet_construction"] == {
+        "material": "5052 sheet aluminium, black coated",
+        "modelled_sheet_thickness_mm": 3.0,
+        "pan_front_lower_z_mm": 151.8,
+        "floor_bracket_top_z_mm": 71.5,
+        "pan_top_z_mm": 274.0,
+        "pan_bottom_z_mm": 95.0,
+        "floor_bracket_y_range_mm": [85.0, 544.0],
+    }
     assert gs5["pressure_panels"] == 4
     assert gs5["centreline_holes"]["zs_mm"] == [767.8, 868.4, 919.2]
     assert gs5["centreline_holes"]["dia_mm"] == 8.0
@@ -150,7 +161,7 @@ def test_datums_record_every_published_and_reconstructed_figure(fit_report):
 
 def test_report_records_actual_bounds(fit_report):
     actual = fit_report.envelopes_mm["actual_bounds"]
-    assert actual["gs5"] == {"min": [-327.25, 0.0, 0.0], "max": [327.25, 667.0, 1002.0]}
+    assert actual["gs5"] == {"min": [-327.264, 0.0, 0.0], "max": [327.264, 666.965, 1002.0]}
     assert actual["gbelt_device_local"] == {"min": [-214.5, 0.0, -75.55], "max": [214.5, 104.4, 75.55]}
-    assert actual["combined"] == {"min": [-327.25, 0.0, 0.0], "max": [327.25, 712.4, 1002.0]}
+    assert actual["combined"] == {"min": [-327.264, 0.0, 0.0], "max": [327.264, 712.4, 1002.0]}
     assert actual["gbelt_device_combined"] == {"min": [-214.5, 608.0, 746.35], "max": [214.5, 712.4, 897.45]}

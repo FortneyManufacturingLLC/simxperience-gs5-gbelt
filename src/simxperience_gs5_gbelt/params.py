@@ -121,15 +121,15 @@ class Gs5Spec:
     seat_panel_length_mm: float = 320.0
     seat_panel_inner_x_mm: float = 16.0
     seat_panel_front_y_mm: float = 35.0
-    seat_panel_top_z_mm: float = 316.0
+    seat_panel_top_z_mm: float = 282.0
     seat_panel_thickness_mm: float = 5.0
 
     # --- drive modules (four motors: two upper, two lower, two under-seat) --------
     upper_module_offset_x_mm: float = 94.0
-    upper_module_v_mm: float = 565.0
+    upper_module_v_mm: float = 524.0  # rear face reaches world Y = 667 at its top corner
     upper_module_w_mm: float = 120.0
     upper_module_h_mm: float = 175.0
-    upper_module_d_mm: float = 56.0
+    upper_module_d_mm: float = 99.25  # tuning so the top rear corner lands at Y = 667.0 mm
     lower_module_offset_x_mm: float = 94.0
     lower_module_v_mm: float = 300.0
     lower_module_w_mm: float = 120.0
@@ -142,31 +142,27 @@ class Gs5Spec:
     seat_module_d_mm: float = 132.0
     fan_dia_mm: float = 84.0
 
-    # --- supplied mounting bracket / floor skid ------------------------------------
-    skid_width_mm: float = 390.0
-    skid_front_y_mm: float = 52.0
-    skid_rear_y_mm: float = 667.0
-    skid_thickness_mm: float = 10.0
-    skid_rear_half_width_mm: float = 118.0
-    skid_slot_count: int = 5
-    skid_slot_length_mm: float = 250.0
-    skid_slot_width_mm: float = 10.0
-    skid_slot_front_y_mm: float = 98.0
-    pedestal_x_mm: float = 170.0
-    pedestal_width_mm: float = 94.0
-    pedestal_y_front_mm: float = 64.0
-    pedestal_y_back_mm: float = 172.0
-    pedestal_top_z_mm: float = 71.5  # callout 71.5 [2.81] above the floor
-    # front base beam (crossmember) between the pressure-panel seat and the pedestals
-    base_beam_half_width_mm: float = 220.0
-    base_beam_y_front_mm: float = 58.0
-    base_beam_y_back_mm: float = 172.0
-    base_beam_bottom_z_mm: float = 71.5
-    base_beam_top_z_mm: float = 151.8  # callout 151.8 [5.98] above the floor
-    gusset_x_mm: float = 184.0
-    gusset_thickness_mm: float = 8.0
-    gusset_top_z_mm: float = 92.0
-    gusset_base_y_mm: float = 540.0
+    # --- supplied mounting bracket and front pedestal brackets (reconstructed) ----
+    # Bent L-channel floor bracket: floor flange Y 85..544, upright walls top Z = 71.5
+    floor_bracket_half_width_mm: float = 150.0
+    floor_bracket_wall_thickness_mm: float = 4.0
+    floor_bracket_front_y_mm: float = 85.0
+    floor_bracket_rear_y_mm: float = 544.0
+    floor_bracket_top_z_mm: float = 71.5  # callout 71.5 [2.81], also front bracket top
+    floor_bracket_floor_thickness_mm: float = 4.0
+    floor_bracket_slot_z_mm: tuple[float, ...] = (19.0, 31.0, 43.0)
+    floor_bracket_slot_length_mm: float = 203.0
+    floor_bracket_slot_height_mm: float = 7.0
+    # Formed-sheet front pedestal brackets under the seat pan's front corners
+    front_bracket_x_mm: float = 177.0
+    front_bracket_top_z_mm: float = 71.5
+    front_bracket_y_front_mm: float = 92.0
+    front_bracket_y_back_mm: float = 196.0
+    # Seat pan nose / skirt: lower leading edge at the 151.8 [5.98] callout
+    pan_front_lower_z_mm: float = 151.8
+    pan_top_z_mm: float = 274.0
+    pan_bottom_z_mm: float = 95.0
+    seat_sheet_thickness_mm: float = 3.0
 
     # --- published product facts (not geometry checks) -----------------------------
     product_weight_lb: float = 75.0
@@ -192,7 +188,7 @@ class Gs5Spec:
             "Mounting bracket: 4X O0.35 in [9 mm] THRU holes on 345 x 270 mm; secondary "
             "hole pattern 355.6 x 252.4 mm; 48.3 mm inset from the 420.8 mm rear shell edge; "
             "82.9 and 458.4 mm vertical datums. Hole pattern lies in the tilted bracket plane.",
-            "Front view base datums 71.5 and 151.8 mm bound the base crossmember (pedestals top at 71.5 mm).",
+            "Front view datums: 71.5 mm is the top of the supplied floor bracket / front brackets; 151.8 mm is the seat pan leading lower edge at Y = 0.",
             "G-Belt / GS-5 headrest holes: centreline clearance holes 50.8, 100.6 and 36.5 mm datums "
             "from the G-Belt / GS-5 Drill Template dated 4/17/20; hole diameter 5/16 in or 8 mm.",
             "Shell contours, wing sweep, panel sizes, modules, skid/gussets, G-Belt housing profile, "

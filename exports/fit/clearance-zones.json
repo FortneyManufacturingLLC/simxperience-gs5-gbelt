@@ -3,12 +3,12 @@
     "actual_bounds": {
       "combined": {
         "max": [
-          327.25,
+          327.264,
           712.4,
           1002.0
         ],
         "min": [
-          -327.25,
+          -327.264,
           -0.0,
           0.0
         ]
@@ -39,12 +39,12 @@
       },
       "gs5": {
         "max": [
-          327.25,
-          667.0,
+          327.264,
+          666.965,
           1002.0
         ],
         "min": [
-          -327.25,
+          -327.264,
           -0.0,
           0.0
         ]
@@ -202,6 +202,30 @@
         919.2
       ]
     ],
+    "gs5_floor_bracket": {
+      "max": [
+        152.0,
+        544.0,
+        71.5
+      ],
+      "min": [
+        -152.0,
+        85.0,
+        0.0
+      ]
+    },
+    "gs5_front_bracket": {
+      "max": [
+        237.0,
+        198.0,
+        71.5
+      ],
+      "min": [
+        117.0,
+        88.0,
+        3.5
+      ]
+    },
     "gs5_gbelt_mount_pad": {
       "max": [
         48.0,
@@ -210,7 +234,7 @@
       ],
       "min": [
         -48.0,
-        592.0,
+        580.0,
         733.0
       ]
     },
@@ -264,12 +288,12 @@
       "max": [
         166.0,
         355.0,
-        316.0
+        282.0
       ],
       "min": [
         16.0,
         35.0,
-        311.0
+        277.0
       ]
     },
     "gs5_secondary_holes_world": {
@@ -297,31 +321,20 @@
     "gs5_shell": {
       "max": [
         327.25,
-        606.3,
+        600.0,
         1002.0
       ],
       "min": [
         -327.25,
         0.0,
-        94.0
-      ]
-    },
-    "gs5_skid": {
-      "max": [
-        195.0,
-        667.0,
-        10.0
-      ],
-      "min": [
-        -195.0,
-        52.0,
-        0.0
+        95.0
       ]
     }
   },
   "frame": "+X right seen from the front, +Y rearward, +Z up from the GS-5 floor; mm",
   "notes": [
-    "GS-5 envelope 654.5 x 667 x 1002 mm follows SX-GS5-ASM.A sheet 6/6; depth includes the supplied floor-bracket tip.",
+    "GS-5 envelope 654.5 x 667 x 1002 mm follows SX-GS5-ASM.A sheet 6/6. The seat is a Kirkey-style bent sheet-aluminium shell (modelled 3 mm 5052 panels, bolted). Its floor bracket spans only Y 85..544 mm; the 667 mm overall depth comes from the upper rear drive modules / fan guards.",
+    "GS-5 L-channel floor bracket: bottom at Z 0, upright walls top out at Z 71.5 mm (callout 71.5 [2.81]) with three 203 mm slots per wall; seat pan leading lower edge at Y = 0, Z 151.8 mm (callout 151.8 [5.98]).",
     "G-Belt device envelope 429 x 104.4 x 151.1 mm follows SX-SBT ASM.F sheet 9/10; optional belt and cable tails are excluded.",
     "The 345 x 270 mm 4X O9 hole pattern and 355.6 x 252.4 mm secondary pattern lie in the 20 deg reclined rear bracket plane; use gs5_mount_holes_world / gs5_secondary_holes_world for world coordinates.",
     "G-Belt sits 608.0 mm rearward of the GS-5 front lip and 712.4 mm overall when stacked; its 100.6 mm headrest-hole pair (lower hole 18.4 mm above the G-Belt housing bottom, so the local origin is at Z 821.9 mm) shares the GS-5 middle and lowest centreline holes.",
@@ -346,6 +359,13 @@
       667.0,
       1002.0
     ],
+    "gs5_floor_bracket_top_z_mm": 71.5,
+    "gs5_floor_bracket_y_range_mm": [
+      85.0,
+      544.0
+    ],
+    "gs5_pan_front_lower_z_mm": 151.8,
+    "gs5_sheet_thickness_mm": 3.0,
     "stack_as_shipped_mm": [
       654.5,
       712.4,

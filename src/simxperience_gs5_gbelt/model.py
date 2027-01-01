@@ -5,6 +5,7 @@ from __future__ import annotations
 from build123d import Compound
 
 from . import body as B
+from . import gs5_body as G5
 from .geom import AssemblyInstance, translated
 from .params import GBELT, GS5, GBeltSpec, Gs5Spec
 
@@ -24,18 +25,23 @@ NODES: tuple[str, ...] = NODE_ORDER
 ASSEMBLIES: tuple[str, ...] = ("gs5", "gbelt", "combined")
 
 PART_NAMES: dict[str, str] = {
-    "gs5-shell": "GS-5 monocoque shell with headrest, shoulder wings, harness slots and centre spine",
+    "gs5-back-shell": "GS-5 centre back shell - thin bent aluminium sheet, 420.8 mm wide, with harness slot cut-outs",
+    "gs5-headrest": "GS-5 headrest - separate bolted aluminium sheet, top at Z 1002 mm",
+    "gs5-spine": "GS-5 centre spine overlay sheet from pan bight to headrest",
+    "gs5-seat-pan": "GS-5 folded aluminium seat pan and front lip (leading edge Z 151.8 mm)",
+    "gs5-side-bolster": "GS-5 bent side bolster sheet with triangular lightening cut-out",
+    "gs5-wing-inner": "GS-5 shoulder wing inner flat sheet segment (30 deg bend line)",
+    "gs5-wing-outer": "GS-5 shoulder wing outer flat sheet segment (55 deg bend line, to X 327.25)",
+    "gs5-harness-trim": "GS-5 black rubber edge trim around a harness pass-through slot",
+    "gs5-sheet-bolt": "GS-5 black button-head sheet-assembly bolt (headrest seam, side bolsters, wings)",
     "gs5-mount-pad": "GS-5 rear headrest mounting pad with three O8 (5/16 in) centreline G-Belt / headrest holes",
     "gs5-rear-bracket-left": "GS-5 left rear mounting bracket plate (2X O9 main holes + 2X O8 secondary holes, 48.3 mm inset)",
     "gs5-rear-bracket-right": "GS-5 right rear mounting bracket plate (2X O9 main holes + 2X O8 secondary holes, 48.3 mm inset)",
-    "gs5-floor-skid": "GS-5 supplied floor bracket / skid with five longitudinal adjustment slots",
-    "gs5-pedestal": "GS-5 front floor pedestal pod, 71.5 mm tall, with lightening window",
-    "gs5-base-beam": "GS-5 front base crossmember, Z = 71.5..151.8 mm, with three centreline holes",
-    "gs5-gusset": "GS-5 rear triangular skid gusset",
-    "gs5-back-panel": "GS-5 back pressure panel (5 mm aluminium plate, 150 x 450 mm)",
-    "gs5-panel-boss": "GS-5 back pressure panel raised circular boss and hub",
+    "gs5-floor-bracket": "GS-5 supplied bent L-channel floor bracket - floor at Z 0, walls to Z 71.5, three 203 mm slots per side",
+    "gs5-front-bracket": "GS-5 formed sheet front pedestal bracket, 71.5 mm tall, hollow trapezoid with slotted outer ear",
+    "gs5-back-panel": "GS-5 back pressure panel (5 mm coated aluminium plate, 150 x 450 mm, circular puck knock-out)",
     "gs5-back-panel-screw": "GS-5 back pressure panel button-head fastener",
-    "gs5-seat-panel": "GS-5 seat-bottom pressure panel (5 mm aluminium plate, 150 x 320 mm)",
+    "gs5-seat-panel": "GS-5 seat-bottom pressure panel (5 mm coated aluminium plate, 150 x 320 mm, circular puck knock-out)",
     "gs5-seat-panel-screw": "GS-5 seat pressure panel button-head fastener",
     "gs5-drive-upper": "GS-5 upper rear drive module housing with fan recess",
     "gs5-drive-lower": "GS-5 lower rear drive module housing",
@@ -73,45 +79,54 @@ def _add(rows: list[AssemblyInstance], name: str, part_key: str, group: str, bod
 
 
 def build_gs5_instances(spec: Gs5Spec = GS5) -> list[AssemblyInstance]:
-    """Every placed GS-5 body in the GS-5 frame."""
+    """Every placed GS-5 body: bent sheet-aluminium seat, mounts, panels, drive."""
     rows: list[AssemblyInstance] = []
-    _add(rows, "gs5-shell", "gs5-shell", "gs5_shell", B.build_gs5_shell(spec))
 
-    # mounting pad, reclined rear brackets, skid, pedestals and gussets
-    _add(rows, "gs5-mount-pad", "gs5-mount-pad", "gs5_mount", B.build_gs5_mount_pad(spec))
-    for side in ("left", "right"):
-        _add(rows, f"gs5-rear-bracket-{side}", f"gs5-rear-bracket-{side}", "gs5_mount", B.build_gs5_rear_bracket(spec, side))
-    _add(rows, "gs5-floor-skid", "gs5-floor-skid", "gs5_mount", B.build_gs5_floor_skid(spec))
-    _add(rows, "gs5-base-beam", "gs5-base-beam", "gs5_mount", B.build_gs5_base_beam(spec))
-    for xc in (-spec.pedestal_x_mm, spec.pedestal_x_mm):
-        _add(rows, f"gs5-pedestal-{xc:+.0f}", "gs5-pedestal", "gs5_mount", B.build_gs5_pedestal(spec, xc))
-    for xc in (-176.0, 176.0):
-        _add(rows, f"gs5-gusset-{xc:+.0f}", "gs5-gusset", "gs5_mount", B.build_gs5_gusset(spec, xc))
-
-    # back pressure panels, bosses and screw heads
+    # --- bent sheet-aluminium seat shell -------------------------------------------
+    _add(rows, "gs5-back-shell", "gs5-back-shell", "gs5_shell", G5.build_gs5_back_shell(spec))
+    _add(rows, "gs5-headrest", "gs5-headrest", "gs5_shell", G5.build_gs5_headrest(spec))
+    _add(rows, "gs5-spine", "gs5-spine", "gs5_shell", G5.build_gs5_spine(spec))
+    _add(rows, "gs5-seat-pan", "gs5-seat-pan", "gs5_shell", G5.build_gs5_seat_pan(spec))
     for side, tag in ((1, "r"), (-1, "l")):
-        _add(rows, f"gs5-back-panel-{tag}", "gs5-back-panel", "gs5_back_panels", B.build_gs5_back_panel(spec, side))
-        _add(rows, f"gs5-panel-boss-{tag}", "gs5-panel-boss", "gs5_back_panels", B.build_gs5_panel_boss(spec, side))
-        for idx, head in enumerate(B.build_gs5_back_panel_screws(spec, side)):
+        _add(rows, f"gs5-side-bolster-{tag}", "gs5-side-bolster", "gs5_shell", G5.build_gs5_side_bolster(spec, side))
+        _add(rows, f"gs5-wing-inner-{tag}", "gs5-wing-inner", "gs5_shell", G5.build_gs5_wing(spec, side, "inner"))
+        _add(rows, f"gs5-wing-outer-{tag}", "gs5-wing-outer", "gs5_shell", G5.build_gs5_wing(spec, side, "outer"))
+    for side, tag in ((-1, "l"), (1, "r")):
+        _add(rows, f"gs5-harness-trim-{tag}", "gs5-harness-trim", "gs5_shell", G5.build_gs5_harness_trim(spec, side))
+    for name, bolt in G5.build_gs5_sheet_bolts(spec):
+        _add(rows, f"gs5-sheet-bolt-{name}", "gs5-sheet-bolt", "gs5_shell", bolt)
+
+    # --- mounting hardware ----------------------------------------------------------
+    _add(rows, "gs5-mount-pad", "gs5-mount-pad", "gs5_mount", G5.build_gs5_mount_pad(spec))
+    for side in ("left", "right"):
+        _add(rows, f"gs5-rear-bracket-{side}", f"gs5-rear-bracket-{side}", "gs5_mount", G5.build_gs5_rear_bracket(spec, side))
+    _add(rows, "gs5-floor-bracket", "gs5-floor-bracket", "gs5_mount", G5.build_gs5_floor_bracket(spec))
+    for side, tag in ((1, "r"), (-1, "l")):
+        _add(rows, f"gs5-front-bracket-{tag}", "gs5-front-bracket", "gs5_mount", G5.build_gs5_front_bracket(spec, side))
+
+    # --- back pressure plates, screws -----------------------------------------------
+    for side, tag in ((1, "r"), (-1, "l")):
+        _add(rows, f"gs5-back-panel-{tag}", "gs5-back-panel", "gs5_back_panels", G5.build_gs5_back_panel(spec, side))
+        for idx, head in enumerate(G5.build_gs5_back_panel_screws(spec, side)):
             _add(rows, f"gs5-back-panel-screw-{tag}-{idx}", "gs5-back-panel-screw", "gs5_back_panels", head)
 
-    # seat-bottom pressure panels and screw heads
+    # --- seat pressure plates, screws -----------------------------------------------
     for side, tag in ((1, "r"), (-1, "l")):
-        _add(rows, f"gs5-seat-panel-{tag}", "gs5-seat-panel", "gs5_seat_panels", B.build_gs5_seat_panel(spec, side))
-        for idx, head in enumerate(B.build_gs5_seat_panel_screws(spec, side)):
+        _add(rows, f"gs5-seat-panel-{tag}", "gs5-seat-panel", "gs5_seat_panels", G5.build_gs5_seat_panel(spec, side))
+        for idx, head in enumerate(G5.build_gs5_seat_panel_screws(spec, side)):
             _add(rows, f"gs5-seat-panel-screw-{tag}-{idx}", "gs5-seat-panel-screw", "gs5_seat_panels", head)
 
-    # drive modules, fans, badges, cables and connectors
+    # --- drive modules, fans, badges, looms, connectors -----------------------------
     for side, tag in ((1, "r"), (-1, "l")):
-        _add(rows, f"gs5-drive-upper-{tag}", "gs5-drive-upper", "gs5_drive", B.build_gs5_upper_module(spec, side))
-        _add(rows, f"gs5-drive-lower-{tag}", "gs5-drive-lower", "gs5_drive", B.build_gs5_lower_module(spec, side))
-        _add(rows, f"gs5-drive-seat-{tag}", "gs5-drive-seat", "gs5_drive", B.build_gs5_seat_module(spec, side))
-        _add(rows, f"gs5-fan-{tag}", "gs5-fan", "gs5_drive", B.build_gs5_fan(spec, side))
-        _add(rows, f"gs5-module-badge-upper-{tag}", "gs5-module-badge", "gs5_drive", B.build_gs5_module_badge(spec, side, True))
-        _add(rows, f"gs5-module-badge-lower-{tag}", "gs5-module-badge", "gs5_drive", B.build_gs5_module_badge(spec, side, False))
-    for idx, cable in enumerate(B.build_gs5_cables(spec)):
+        _add(rows, f"gs5-drive-upper-{tag}", "gs5-drive-upper", "gs5_drive", G5.build_gs5_upper_module(spec, side))
+        _add(rows, f"gs5-drive-lower-{tag}", "gs5-drive-lower", "gs5_drive", G5.build_gs5_lower_module(spec, side))
+        _add(rows, f"gs5-drive-seat-{tag}", "gs5-drive-seat", "gs5_drive", G5.build_gs5_seat_module(spec, side))
+        _add(rows, f"gs5-fan-{tag}", "gs5-fan", "gs5_drive", G5.build_gs5_fan(spec, side))
+        _add(rows, f"gs5-module-badge-upper-{tag}", "gs5-module-badge", "gs5_drive", G5.build_gs5_module_badge(spec, side, True))
+        _add(rows, f"gs5-module-badge-lower-{tag}", "gs5-module-badge", "gs5_drive", G5.build_gs5_module_badge(spec, side, False))
+    for idx, cable in enumerate(G5.build_gs5_cables(spec)):
         _add(rows, f"gs5-cable-{idx + 1}", "gs5-cable", "gs5_drive", cable)
-    for idx, connector in enumerate(B.build_gs5_connectors(spec)):
+    for idx, connector in enumerate(G5.build_gs5_connectors(spec)):
         _add(rows, f"gs5-connector-{idx + 1}", "gs5-connector", "gs5_drive", connector)
     return rows
 

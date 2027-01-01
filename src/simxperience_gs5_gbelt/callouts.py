@@ -82,8 +82,8 @@ def gs5_callouts(spec: Gs5Spec = GS5) -> list[Callout]:
         Callout(d, "4X O0.35 [9] THRU", "main mounting holes (metric bracket 9 mm rounded; 0.35 in = 8.89 mm)", 9.0, 0.35, spec.mount_hole_dia_mm, 0.15),
         Callout(d, "82.9 [3.26]", "rear shell reference to bracket top", 82.9, 3.26, spec.bracket_top_gap_mm),
         Callout(d, "458.4 [18.05]", "bracket length in the reclined bracket plane", 458.4, 18.05, spec.rear_bracket_length_mm),
-        Callout(d, "151.8 [5.98]", "front view: floor to top of base crossmember", 151.8, 5.98, spec.base_beam_top_z_mm),
-        Callout(d, "71.5 [2.81]", "front view: floor to bottom of base crossmember / pedestal top", 71.5, 2.81, spec.base_beam_bottom_z_mm),
+        Callout(d, "151.8 [5.98]", "front view: floor to seat pan leading lower edge", 151.8, 5.98, spec.pan_front_lower_z_mm),
+        Callout(d, "71.5 [2.81]", "front view: floor to top of supplied floor bracket / front brackets", 71.5, 2.81, spec.floor_bracket_top_z_mm),
     ]
 
 

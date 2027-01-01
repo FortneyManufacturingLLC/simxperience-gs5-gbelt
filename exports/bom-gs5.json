@@ -1,7 +1,7 @@
 [
   {
     "group": "gs5_back_panels",
-    "name": "GS-5 back pressure panel (5 mm aluminium plate, 150 x 450 mm)",
+    "name": "GS-5 back pressure panel (5 mm coated aluminium plate, 150 x 450 mm, circular puck knock-out)",
     "part_key": "gs5-back-panel",
     "qty": 2
   },
@@ -9,12 +9,12 @@
     "group": "gs5_back_panels",
     "name": "GS-5 back pressure panel button-head fastener",
     "part_key": "gs5-back-panel-screw",
-    "qty": 20
+    "qty": 12
   },
   {
-    "group": "gs5_mount",
-    "name": "GS-5 front base crossmember, Z = 71.5..151.8 mm, with three centreline holes",
-    "part_key": "gs5-base-beam",
+    "group": "gs5_shell",
+    "name": "GS-5 centre back shell - thin bent aluminium sheet, 420.8 mm wide, with harness slot cut-outs",
+    "part_key": "gs5-back-shell",
     "qty": 1
   },
   {
@@ -55,15 +55,27 @@
   },
   {
     "group": "gs5_mount",
-    "name": "GS-5 supplied floor bracket / skid with five longitudinal adjustment slots",
-    "part_key": "gs5-floor-skid",
+    "name": "GS-5 supplied bent L-channel floor bracket - floor at Z 0, walls to Z 71.5, three 203 mm slots per side",
+    "part_key": "gs5-floor-bracket",
     "qty": 1
   },
   {
     "group": "gs5_mount",
-    "name": "GS-5 rear triangular skid gusset",
-    "part_key": "gs5-gusset",
+    "name": "GS-5 formed sheet front pedestal bracket, 71.5 mm tall, hollow trapezoid with slotted outer ear",
+    "part_key": "gs5-front-bracket",
     "qty": 2
+  },
+  {
+    "group": "gs5_shell",
+    "name": "GS-5 black rubber edge trim around a harness pass-through slot",
+    "part_key": "gs5-harness-trim",
+    "qty": 2
+  },
+  {
+    "group": "gs5_shell",
+    "name": "GS-5 headrest - separate bolted aluminium sheet, top at Z 1002 mm",
+    "part_key": "gs5-headrest",
+    "qty": 1
   },
   {
     "group": "gs5_drive",
@@ -78,18 +90,6 @@
     "qty": 1
   },
   {
-    "group": "gs5_back_panels",
-    "name": "GS-5 back pressure panel raised circular boss and hub",
-    "part_key": "gs5-panel-boss",
-    "qty": 2
-  },
-  {
-    "group": "gs5_mount",
-    "name": "GS-5 front floor pedestal pod, 71.5 mm tall, with lightening window",
-    "part_key": "gs5-pedestal",
-    "qty": 2
-  },
-  {
     "group": "gs5_mount",
     "name": "GS-5 left rear mounting bracket plate (2X O9 main holes + 2X O8 secondary holes, 48.3 mm inset)",
     "part_key": "gs5-rear-bracket-left",
@@ -102,8 +102,14 @@
     "qty": 1
   },
   {
+    "group": "gs5_shell",
+    "name": "GS-5 folded aluminium seat pan and front lip (leading edge Z 151.8 mm)",
+    "part_key": "gs5-seat-pan",
+    "qty": 1
+  },
+  {
     "group": "gs5_seat_panels",
-    "name": "GS-5 seat-bottom pressure panel (5 mm aluminium plate, 150 x 320 mm)",
+    "name": "GS-5 seat-bottom pressure panel (5 mm coated aluminium plate, 150 x 320 mm, circular puck knock-out)",
     "part_key": "gs5-seat-panel",
     "qty": 2
   },
@@ -111,12 +117,36 @@
     "group": "gs5_seat_panels",
     "name": "GS-5 seat pressure panel button-head fastener",
     "part_key": "gs5-seat-panel-screw",
-    "qty": 8
+    "qty": 12
   },
   {
     "group": "gs5_shell",
-    "name": "GS-5 monocoque shell with headrest, shoulder wings, harness slots and centre spine",
-    "part_key": "gs5-shell",
+    "name": "GS-5 black button-head sheet-assembly bolt (headrest seam, side bolsters, wings)",
+    "part_key": "gs5-sheet-bolt",
+    "qty": 24
+  },
+  {
+    "group": "gs5_shell",
+    "name": "GS-5 bent side bolster sheet with triangular lightening cut-out",
+    "part_key": "gs5-side-bolster",
+    "qty": 2
+  },
+  {
+    "group": "gs5_shell",
+    "name": "GS-5 centre spine overlay sheet from pan bight to headrest",
+    "part_key": "gs5-spine",
     "qty": 1
+  },
+  {
+    "group": "gs5_shell",
+    "name": "GS-5 shoulder wing inner flat sheet segment (30 deg bend line)",
+    "part_key": "gs5-wing-inner",
+    "qty": 2
+  },
+  {
+    "group": "gs5_shell",
+    "name": "GS-5 shoulder wing outer flat sheet segment (55 deg bend line, to X 327.25)",
+    "part_key": "gs5-wing-outer",
+    "qty": 2
   }
 ]

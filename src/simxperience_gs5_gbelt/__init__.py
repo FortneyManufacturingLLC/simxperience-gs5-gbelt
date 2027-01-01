@@ -8,10 +8,10 @@ Quick start::
         build_unique_parts, check_gs5_gbelt, envelopes,
     )
 
-    seat = build_assembly(assembly="gs5")                 # 654.5 x 667 x 1002 mm
+    seat = build_assembly(assembly="gs5")                 # 654.5 x 667 x 1002 mm, bent sheet aluminium
     belt = build_assembly(assembly="gbelt")               # 429 x 104.4 x 151.1 mm device
     stack = build_assembly(assembly="combined")           # G-Belt bolted on the GS-5
-    parts = build_unique_parts()                          # 37 unique part designs (34 without optional belts)
+    parts = build_unique_parts()                          # 42 unique part designs (39 without optional belts)
     report = check_gs5_gbelt()                            # 22 published-spec + mount checks
     callouts = callout_register()                         # all 35 printed dimension callouts
     print(envelopes()["combined_overall"])                # 654.5 x 712.4 x 1002 mm
